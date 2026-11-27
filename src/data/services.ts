@@ -3,7 +3,6 @@ import { photo } from "@/data/image-library";
 export type Service = {
   slug: string;
   name: string;
-  availability?: "coming-soon";
   short: string;
   definition: string;
   explanation: string[];
@@ -17,6 +16,17 @@ export type Service = {
 };
 
 export const services: Service[] = [
+  {
+    slug: "hydroseeding", name: "Hydroseeding", short: "A service for establishing grass with a sprayed mixture of seed, water and mulch.",
+    definition: "Hydroseeding uses specialised equipment to spray a carefully prepared mixture onto the soil. The mulch helps hold moisture around the seed, supports germination and gives large or difficult areas more even coverage than planting by hand.",
+    explanation: ["The mixture is prepared for the specific site rather than treated as a one-formula solution. We consider the intended use, local conditions, grass variety, soil condition and the amount of care the new lawn can receive.", "Once the ground is ready, the mixture is sprayed in an even layer. The mulch helps keep seed in contact with the soil and retain moisture during germination. With reliable watering and early care, the seed develops into a natural lawn rooted in the existing soil.", "Hydroseeding is especially useful where hand sowing would be slow or uneven, but it is not a shortcut around good preparation. Drainage, soil quality, watering and maintenance still determine the final result."],
+    idealFor: ["New residential lawns", "Estates, schools and hotels", "Road verges and embankments", "Large commercial grounds", "Sloping or hard-to-reach areas", "Land that needs fast vegetation cover"],
+    benefits: ["Faster coverage of large areas", "More even seed distribution", "Grass varieties selected for the site", "Mulch helps retain moisture", "Suitable for flat land and slopes", "Less labour than traditional hand seeding"],
+    process: [{title:"Site visit",copy:"We inspect the soil, slope, drainage, access and size."},{title:"Soil preparation",copy:"The ground is cleared, loosened and improved where necessary."},{title:"Mix preparation",copy:"Seed, water, mulch, fertiliser and approved additives are mixed."},{title:"Application",copy:"The mixture is sprayed evenly over the prepared surface."},{title:"Watering",copy:"A watering schedule supports germination and early growth."},{title:"Follow-up",copy:"We review coverage and advise on mowing, feeding and repairs."}],
+    heroImage: photo.hydroHero, gallery: [photo.hydroMachine, photo.hydroApplication, photo.hydroSlope],
+    idealImages: [photo.landscapeEstate, photo.publicGrounds, photo.hydroSlope, photo.landscapeEstate, photo.hydroSlope, photo.roadsideRevegetation],
+    processImages: [photo.siteAssessment, photo.soilPreparation, photo.hydroMachine, photo.hydroApplication, photo.aftercareIrrigation, photo.qualityInspection]
+  },
   {
     slug: "lawn-care-maintenance", name: "Lawn Care & Maintenance", short: "Professional mowing and grass management for established lawns, estates and larger managed grounds.",
     definition: "Keep established lawns neat and usable with a site-specific mowing plan. We look at grass condition, obstacles, access and the finish you want before quoting.",
@@ -40,18 +50,7 @@ export const services: Service[] = [
     processImages: [photo.siteAssessment,photo.projectPlanning,photo.soilPreparation,photo.sodDetail,photo.aftercareIrrigation,photo.sodComparison]
   },
   {
-    slug: "hydroseeding", name: "Hydroseeding", availability: "coming-soon", short: "A future service for establishing grass with a sprayed mixture of seed, water and mulch.",
-    definition: "Hydroseeding uses specialised equipment to spray a carefully prepared mixture onto the soil. The mulch helps hold moisture around the seed, supports germination and gives large or difficult areas more even coverage than planting by hand.",
-    explanation: ["The mixture is prepared for the specific site rather than treated as a one-formula solution. We consider the intended use, local conditions, grass variety, soil condition and the amount of care the new lawn can receive.", "Once the ground is ready, the mixture is sprayed in an even layer. The mulch helps keep seed in contact with the soil and retain moisture during germination. With reliable watering and early care, the seed develops into a natural lawn rooted in the existing soil.", "Hydroseeding is especially useful where hand sowing would be slow or uneven, but it is not a shortcut around good preparation. Drainage, soil quality, watering and maintenance still determine the final result."],
-    idealFor: ["New residential lawns", "Estates, schools and hotels", "Road verges and embankments", "Large commercial grounds", "Sloping or hard-to-reach areas", "Land that needs fast vegetation cover"],
-    benefits: ["Faster coverage of large areas", "More even seed distribution", "Grass varieties selected for the site", "Mulch helps retain moisture", "Suitable for flat land and slopes", "Less labour than traditional hand seeding"],
-    process: [{title:"Site visit",copy:"We inspect the soil, slope, drainage, access and size."},{title:"Soil preparation",copy:"The ground is cleared, loosened and improved where necessary."},{title:"Mix preparation",copy:"Seed, water, mulch, fertiliser and approved additives are mixed."},{title:"Application",copy:"The mixture is sprayed evenly over the prepared surface."},{title:"Watering",copy:"A watering schedule supports germination and early growth."},{title:"Follow-up",copy:"We review coverage and advise on mowing, feeding and repairs."}],
-    heroImage: photo.hydroHero, gallery: [photo.hydroMachine, photo.hydroApplication, photo.hydroSlope],
-    idealImages: [photo.landscapeEstate, photo.publicGrounds, photo.hydroSlope, photo.landscapeEstate, photo.hydroSlope, photo.roadsideRevegetation],
-    processImages: [photo.siteAssessment, photo.soilPreparation, photo.hydroMachine, photo.hydroApplication, photo.aftercareIrrigation, photo.qualityInspection]
-  },
-  {
-    slug: "erosion-control", name: "Erosion control", availability: "coming-soon", short: "Future specialist slope and soil protection services, planned for suitable sites.",
+    slug: "erosion-control", name: "Erosion control", short: "Specialist slope and soil protection for suitable sites.",
     definition: "Erosion control starts by understanding where water comes from, how it moves and which areas are losing soil. We then recommend vegetation, matting, drainage support or a combination suited to the risk and budget.",
     explanation: ["We trace the movement of rainwater and runoff before recommending a treatment. This helps address the cause of soil loss instead of covering only the visible damage.", "Depending on the slope and risk, the answer may include grass establishment, erosion-control blankets, surface-water guidance, soil reshaping or several methods working together.", "The goal is a stable surface that can withstand local weather, protect nearby property and become easier to maintain over time."],
     idealFor: ["Road embankments", "Construction sites", "Steep residential compounds", "Drainage channels", "River and water edges", "Bare soil exposed to heavy rain"],
@@ -62,7 +61,7 @@ export const services: Service[] = [
     processImages: [photo.erosionRunoff, photo.siteAssessment, photo.projectPlanning, photo.soilPreparation, photo.erosionMatting, photo.qualityInspection]
   },
   {
-    slug: "landscape-establishment", name: "Landscape establishment", availability: "coming-soon", short: "Future integrated ground-establishment projects, including methods that depend on hydroseeding.",
+    slug: "landscape-establishment", name: "Landscape establishment", short: "Integrated ground-establishment projects, including hydroseeding.",
     definition: "Landscape establishment covers the practical work required to create a new green area—from understanding the intended use to soil preparation, grass selection, installation and early maintenance.",
     explanation: ["A successful landscape begins with how the space will be used. A family lawn, school field, hotel garden and commercial compound do not need the same grass, finish or maintenance plan.", "We connect the site assessment, soil preparation, species selection, quantities, installation and early care so the work follows one clear plan.", "This approach gives the client a landscape that looks considered, suits the site and has a realistic path to healthy establishment."],
     idealFor: ["Homes and estates", "Schools and institutions", "Hotels and resorts", "Office compounds", "Public recreation areas", "New developments"],
@@ -73,7 +72,7 @@ export const services: Service[] = [
     processImages: [photo.projectCoordination, photo.siteAssessment, photo.projectPlanning, photo.soilPreparation, photo.hydroApplication, photo.aftercareIrrigation]
   },
   {
-    slug: "land-rehabilitation", name: "Land rehabilitation", availability: "coming-soon", short: "Future large-site revegetation and rehabilitation services for disturbed land.",
+    slug: "land-rehabilitation", name: "Land rehabilitation", short: "Large-site revegetation and rehabilitation services for disturbed land.",
     definition: "Land rehabilitation helps damaged ground recover enough structure, protection and vegetation to become stable and useful again. The response depends on why the land was disturbed and what it should support afterwards.",
     explanation: ["We first establish what damaged the land—such as construction, compaction, erosion, excavation or loss of topsoil—and what the restored site needs to become.", "The work can include reshaping, loosening compacted areas, rebuilding soil condition, managing water and establishing suitable vegetation in practical stages.", "Rehabilitation is measured by more than appearance. The restored surface should be safer, more stable and maintainable for its intended future use."],
     idealFor: ["Construction spoil areas", "Quarries and borrow pits", "Degraded public land", "Industrial sites", "Cleared or compacted ground", "Conservation and restoration work"],

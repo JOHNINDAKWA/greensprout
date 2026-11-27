@@ -36,7 +36,7 @@ export const industries: Industry[] = [
       { title: "Sod Installation & Landscaping", copy: "Build new natural-turf lawns with ground preparation and early care.", href: "/services/sod-installation-landscaping" },
       { title: "Lawn Care & Maintenance", copy: "Keep established lawns neat across accessible larger grounds.", href: "/services/lawn-care-maintenance" },
       { title: "Site assessment", copy: "Understand drainage, soil, access and project needs before committing a budget.", href: "/services/site-assessment" },
-      { title: "Hydroseeding", copy: "A planned future method for large or difficult areas.", href: "/services/hydroseeding" },
+      { title: "Hydroseeding", copy: "A specialist method for large or difficult areas.", href: "/services/hydroseeding" },
     ],
     outcomes: ["Welcoming outdoor spaces", "Grass suited to real site use", "Clear maintenance requirements", "Coordinated contractor delivery"],
   },

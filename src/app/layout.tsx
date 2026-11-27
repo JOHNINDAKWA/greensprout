@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   applicationName: SITE_NAME,
-  keywords: ["lawn care Kenya", "sod installation Kenya", "natural turf installation", "landscape preparation", "site assessment", "hydroseeding coming soon"],
+  keywords: ["lawn care Kenya", "sod installation Kenya", "natural turf installation", "landscape preparation", "site assessment", "hydroseeding Kenya"],
 };
 
 const organization = {

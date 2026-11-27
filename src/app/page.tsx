@@ -23,7 +23,7 @@ const process = [
 const industries = [
   { title: "Homes and residential estates", copy: "New lawns, bare compounds, slopes and shared green areas.", image: photo.landscapeEstate, tag: "Residential" },
   { title: "Hotels, schools and institutions", copy: "Attractive grounds that are practical to establish and maintain.", image: photo.publicGrounds, tag: "Institutions" },
-  { title: "Roads and construction sites", copy: "Site assessments and project planning; specialist slope work is coming soon.", image: photo.roadsideRevegetation, tag: "Future specialist work" },
+  { title: "Roads and construction sites", copy: "Site assessments, project planning and specialist slope protection.", image: photo.roadsideRevegetation, tag: "Specialist slope protection" },
   { title: "Counties and large projects", copy: "Planning, supervision and reporting for complex public projects.", image: photo.publicSector, tag: "Public sector" },
 ];
 

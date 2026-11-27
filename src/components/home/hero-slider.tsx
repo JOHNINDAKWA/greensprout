@@ -9,6 +9,13 @@ import { ButtonLink } from "@/components/ui/button-link";
 
 const slides = [
   {
+    image: photo.hydroHero,
+    alt: "Hydroseeding equipment applying a slurry to prepared ground",
+    label: "Hydroseeding",
+    title: <>Hydroseeding<br /><em>fast green cover.</em></>,
+    copy: "Establish grass on prepared land with hydroseeding, a practical solution for large landscapes and difficult sites.",
+  },
+  {
     image: photo.lawnHero,
     alt: "Large lawn being professionally mowed",
     label: "Lawn care for larger grounds",
@@ -21,13 +28,6 @@ const slides = [
     label: "Traditional sod installation",
     title: <>Sod installation &amp;<br /><em>site preparation.</em></>,
     copy: "Natural turf installation with careful ground preparation, a considered finish and guidance for the first weeks of care.",
-  },
-  {
-    image: photo.hydroHero,
-    alt: "Hydroseeding equipment applying a slurry to prepared ground",
-    label: "Hydroseeding · Coming soon",
-    title: <>Hydroseeding<br /><em>coming soon.</em></>,
-    copy: "Hydroseeding is planned for a future phase. Today we can discuss your site and help with currently available lawn and landscape services.",
   },
 ];
 

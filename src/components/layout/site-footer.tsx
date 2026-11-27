@@ -18,7 +18,9 @@ export function SiteFooter() {
     if (label === "Guides & Advice") return "/guides";
     if (label === "Lawn Care & Maintenance") return "/services/lawn-care-maintenance";
     if (label === "Sod Installation & Landscaping") return "/services/sod-installation-landscaping";
-    if (label === "Hydroseeding · Coming soon") return "/services/hydroseeding";
+    if (label === "Hydroseeding") return "/services/hydroseeding";
+    if (label === "Erosion control") return "/services/erosion-control";
+    if (label === "Land rehabilitation") return "/services/land-rehabilitation";
     return "/services";
   };
 

@@ -8,6 +8,7 @@ type Option = { value: string; label: string };
 const makeOptions = (values: readonly (readonly [string, string])[]): Option[] => values.map(([value, label]) => ({ value, label }));
 
 const serviceOptions: Option[] = [
+  { value: "hydroseeding", label: "Hydroseeding" },
   { value: "not-sure", label: "Help me choose" },
   ...consultingPackages.map(item => ({ value: item.slug, label: `${item.name} consulting package` })),
   ...consultingRates.map(item => ({ value: item.value, label: item.title })),
@@ -15,9 +16,8 @@ const serviceOptions: Option[] = [
   ...makeOptions([
   ["lawn-care-maintenance", "Lawn Care & Maintenance"], ["sod-installation-landscaping", "Sod Installation & Landscaping"],
   ["project-support", "Project support"], ["technical-service", "Other technical service"],
-  ["hydroseeding", "Hydroseeding · Coming soon"],
-  ["erosion-control", "Erosion control · Coming soon"], ["land-rehabilitation", "Land rehabilitation · Coming soon"],
-  ["landscape-establishment", "Landscape establishment · Coming soon"],
+  ["erosion-control", "Erosion control"], ["land-rehabilitation", "Land rehabilitation"],
+  ["landscape-establishment", "Landscape establishment"],
   ]),
 ];
 const priceGuide: Record<string, { price: string; detail: string }> = Object.fromEntries([
@@ -31,7 +31,6 @@ const timingOptions = makeOptions([["Not sure", "Not sure"], ["As soon as possib
 const budgetOptions = makeOptions([["Prefer to discuss", "Prefer to discuss"], ["Under KSh 50,000", "Under KSh 50,000"], ["KSh 50,000–250,000", "KSh 50,000–250,000"], ["KSh 250,000–1 million", "KSh 250,000–1 million"], ["Over KSh 1 million", "Over KSh 1 million"]]);
 const materialsOptions = makeOptions([["Not yet", "Not yet"], ["Photos available", "Photos available"], ["Drawings or BOQ available", "Drawings or BOQ available"], ["Both available", "Both available"]]);
 const clippingMethods = makeOptions([["help", "Recommend the suitable option"], ["in-place", "Leave rear-discharged clippings where suitable"], ["collect", "Collect clippings separately after mowing" ]]);
-const futureServices = new Set(["hydroseeding", "erosion-control", "land-rehabilitation", "landscape-establishment"]);
 
 export function QuoteForm({ initialService, initialMethod }: { initialService: string; initialMethod?: string }) {
   const [service, setService] = useState<Option>(serviceOptions.find(option => option.value === initialService) ?? serviceOptions[0]);
@@ -62,7 +61,6 @@ export function QuoteForm({ initialService, initialMethod }: { initialService: s
     <div className="p5-form-row"><label>Project location *<input name="location" required placeholder="Town / county"/></label><label>Approximate area<input name="area" placeholder="e.g. 1 acre; okay if unknown"/></label></div>
     <div className="p5-select-field"><label htmlFor="quote-service">What kind of help do you need? *</label><Select<Option> inputId="quote-service" instanceId="quote-service" classNamePrefix="quote-select" options={serviceOptions} value={service} onChange={value => value && setService(value)} /></div>
     {priceGuide[service.value] && <div className="p12-selected-service" role="status"><span>STARTING FEE / GUIDE</span><strong>{priceGuide[service.value].price}</strong><p>{priceGuide[service.value].detail} Your exact scope and total are agreed before paid work begins.</p></div>}
-    {futureServices.has(service.value) && <p className="quote-future-message" role="status"><strong>Coming soon.</strong> This specialist service is planned for a future phase. Tell us about your project and we can discuss assessment or currently available alternatives.</p>}
     {service.value === "lawn-care-maintenance" && <div className="lawn-quote-fields"><div className="p5-select-field"><label htmlFor="clipping-method">What should happen to the grass clippings?</label><Select<Option> inputId="clipping-method" instanceId="clipping-method" classNamePrefix="quote-select" options={clippingMethods} value={clippingMethod} onChange={value => value && setClippingMethod(value)} isSearchable={false}/></div><p>The grooming mower rear-discharges clippings. Collection and removal, if needed, are separate work to quote.</p><div className="p5-form-row"><label>What is the grass like now?<input name="vegetation" placeholder="Maintained, slightly long or uneven"/></label><label>Can a tractor access it?<input name="mowerAccess" placeholder="Gate width, open lawn, obstacles or slopes"/></label></div></div>}
     <div className="p5-form-row"><div className="p5-select-field"><label htmlFor="quote-timing">When do you need it?</label><Select<Option> inputId="quote-timing" instanceId="quote-timing" classNamePrefix="quote-select" options={timingOptions} value={timing} onChange={value => value && setTiming(value)} isSearchable={false}/></div><div className="p5-select-field"><label htmlFor="quote-budget">Estimated budget</label><Select<Option> inputId="quote-budget" instanceId="quote-budget" classNamePrefix="quote-select" options={budgetOptions} value={budget} onChange={value => value && setBudget(value)} isSearchable={false}/></div></div>
     <div className="p5-select-field"><label htmlFor="quote-materials">Do you have site photos, drawings or a BOQ?</label><Select<Option> inputId="quote-materials" instanceId="quote-materials" classNamePrefix="quote-select" options={materialsOptions} value={materials} onChange={value => value && setMaterials(value)} isSearchable={false}/></div>
