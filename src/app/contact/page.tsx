@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 
-export const metadata: Metadata = pageMetadata({ title: "Contact GreenSprout", description: "Contact GreenSprout about lawn care, sod installation, site assessments and specialist landscape projects in Kenya.", path: "/contact" });
+export const metadata: Metadata = pageMetadata({ title: "Contact GreenSprout Hydroseeding Kenya", description: "Contact GreenSprout for hydroseeding, erosion control, lawn care and landscape projects in Kenya. Call 0700 355 113 or request a site assessment.", path: "/contact" });
 
 export default function ContactPage() {
   return <><SiteHeader /><main>

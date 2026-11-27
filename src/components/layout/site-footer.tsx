@@ -29,7 +29,7 @@ export function SiteFooter() {
       <div className="page-shell footer-top">
         <div className="footer-lead">
           <Image src="/brand/greensprout-logo.png" alt="GreenSprout Hydroseeding" width={178} height={164} />
-          <p>Technical care for stronger landscapes, stable ground and resilient green environments.</p>
+          <p>Hydroseeding, erosion control and landscaping services in Kenya.</p>
           <Link href="mailto:info@greensprout.com" className="footer-email">info@greensprout.com <ArrowUpRight /></Link>
         </div>
         <div className="footer-links">
@@ -43,7 +43,7 @@ export function SiteFooter() {
       </div>
       <div className="page-shell footer-office">
         <div><span>Based in Kenya</span><p>Working across residential, commercial, institutional and public landscapes.</p></div>
-        <div><span>Start a conversation</span><p>0700 355 113</p></div>
+        <div><span>Start a conversation</span><p><a href="tel:+254700355113">0700 355 113</a></p></div>
         <ShareActions />
       </div>
       <div className="page-shell footer-legal">

@@ -10,7 +10,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { ButtonLink } from "@/components/ui/button-link";
 import { industries } from "@/data/industries";
 
-export const metadata: Metadata = pageMetadata({ title: "Industries", description: "GreenSprout land and landscape services for property, infrastructure, public-sector, agriculture and conservation projects in Kenya.", path: "/industries" });
+export const metadata: Metadata = pageMetadata({ title: "Landscaping & Revegetation for Kenyan Industries", description: "Explore vegetation establishment, erosion control and landscaping solutions for property, infrastructure, public-sector and conservation projects in Kenya.", path: "/industries" });
 
 export default function IndustriesPage() {
   return <><SiteHeader/><main>

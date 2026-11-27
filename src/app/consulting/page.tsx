@@ -10,7 +10,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ButtonLink } from "@/components/ui/button-link";
 
-export const metadata: Metadata = pageMetadata({ title: "Consulting and site assessments", description: "Compare GreenSprout consultations, site assessments, Bronze, Silver and Gold packages, project coordination and technical service fees in Kenya.", path: "/consulting" });
+export const metadata: Metadata = pageMetadata({ title: "Landscape Consulting & Site Assessments in Kenya", description: "Compare landscape consulting, technical site surveys, soil assessment coordination and project supervision options in Kenya.", path: "/consulting" });
 
 const startingPoints = [
   { number: "01", title: "Talk it through", price: consultingRates[0].price, copy: "A scheduled 30–45 minute phone or online session for early advice and a practical next step.", detail: "A first enquiry is welcome. The paid session is for advice tailored to your site; it does not include a visit or written technical report.", image: photo.soilSample, href: "/quote?service=consultation" },

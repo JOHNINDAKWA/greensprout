@@ -1,47 +1,35 @@
 import type { Metadata } from "next";
 
 export const SITE_NAME = "GreenSprout Hydroseeding";
-export const SITE_DESCRIPTION =
-  "Hydroseeding, lawn care, traditional sod installation, specialist land services and practical site consulting in Kenya.";
-
-// Set NEXT_PUBLIC_SITE_URL to the actual HTTPS domain before a public build.
-export const isPublicSite = Boolean(process.env.NEXT_PUBLIC_SITE_URL);
-export const siteUrl = new URL(
-  process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") || "http://localhost:3000",
-);
+export const BUSINESS_NAME = "GreenSprout Hydroseeding Ltd";
+export const HOME_TITLE = "Hydroseeding Kenya | GreenSprout Hydroseeding Ltd";
+export const SITE_DESCRIPTION = "GreenSprout provides hydroseeding, erosion control, lawn establishment, sod installation and land rehabilitation services in Kenya. Request a site-based quote.";
+const productionDomain = "https://greensprouthydroseeding.org";
+const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+// Keep preview and development builds out of search; production has a safe public-domain fallback.
+export const isPublicSite = process.env.VERCEL_ENV === "production" ||
+  (!process.env.VERCEL_ENV && process.env.NODE_ENV === "production");
+export const siteUrl = new URL(configured && /^https:\/\/(www\.)?greensprouthydroseeding\.org\/?$/i.test(configured) ? configured : productionDomain);
 
 export function absoluteUrl(path: string) {
   return new URL(path, siteUrl).toString();
 }
 
-export function pageMetadata({
-  title,
-  description,
-  path,
-  kind = "website",
-}: {
-  title: string;
-  description: string;
-  path: string;
-  kind?: "website" | "article";
+export function pageMetadata({ title, description, path, kind = "website", image }: {
+  title: string; description: string; path: string; kind?: "website" | "article"; image?: string;
 }): Metadata {
-  const fullTitle = path === "/" ? SITE_NAME : `${title} | ${SITE_NAME}`;
-  const card = absoluteUrl(`/api/share-card?path=${encodeURIComponent(path)}`);
-
+  const fullTitle = path === "/" ? HOME_TITLE : `${title} | ${SITE_NAME}`;
+  const card = image ? absoluteUrl(image) : absoluteUrl(`/api/share-card?path=${encodeURIComponent(path)}`);
   return {
-    title: path === "/" ? { absolute: SITE_NAME } : title,
+    title: { absolute: fullTitle },
     description,
     alternates: { canonical: absoluteUrl(path) },
     openGraph: {
-      title: fullTitle,
-      description,
-      url: absoluteUrl(path),
-      siteName: SITE_NAME,
-      locale: "en_KE",
-      type: kind,
-      images: [{ url: card, width: 1200, height: 630, type: "image/png", alt: `${title} — GreenSprout Hydroseeding` }],
+      title: fullTitle, description, url: absoluteUrl(path), siteName: SITE_NAME,
+      locale: "en_KE", type: kind,
+      images: [{ url: card, alt: title, ...(!image ? { width: 1200, height: 630, type: "image/png" } : {}) }],
     },
     twitter: { card: "summary_large_image", title: fullTitle, description, images: [card] },
-    robots: { index: isPublicSite, follow: isPublicSite },
+    robots: { index: isPublicSite, follow: isPublicSite, ...(isPublicSite ? { googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } } : {}) },
   };
 }

@@ -10,7 +10,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { ButtonLink } from "@/components/ui/button-link";
 import { guides } from "@/data/guides";
 
-export const metadata: Metadata = pageMetadata({ title: "Guides & Advice", description: "Plain-language GreenSprout guides to hydroseeding, erosion control and preparing land for healthy grass in Kenya.", path: "/guides" });
+export const metadata: Metadata = pageMetadata({ title: "Hydroseeding, Lawn Care & Erosion Control Guides", description: "Learn about hydroseeding, soil preparation, grass establishment, slope protection and aftercare with practical GreenSprout guides for Kenya.", path: "/guides" });
 
 export default function GuidesPage() {
   return <><SiteHeader/><main>

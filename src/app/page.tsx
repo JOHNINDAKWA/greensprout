@@ -1,3 +1,4 @@
+import { pageMetadata, HOME_TITLE, SITE_DESCRIPTION } from "@/lib/seo";
 import { photo } from "@/data/image-library";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,12 +11,14 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { ButtonLink } from "@/components/ui/button-link";
 import { consultingPackages } from "@/data/consulting";
 
+export const metadata = pageMetadata({ title: HOME_TITLE, description: SITE_DESCRIPTION, path: "/", image: photo.hydroHero });
+
 const process = [
   { title: "Talk to us", copy: "Tell us where the site is, what it looks like and what result you want.", image: photo.projectCoordination },
   { title: "We inspect the site", copy: "We check the soil, slope, drainage, access and size of the area.", image: photo.siteAssessment },
   { title: "We prepare a clear plan", copy: "You receive the recommended method, materials, cost and work plan.", image: photo.projectPlanning },
   { title: "We prepare the site", copy: "The ground is cleared, shaped and prepared for healthy vegetation growth.", image: photo.soilPreparation },
-  { title: "We carry out the work", copy: "The agreed lawn or turf work is completed against the site plan.", image: photo.sodDetail },
+  { title: "We carry out the work", copy: "The agreed hydroseeding, lawn or turf work is completed against the site plan.", image: photo.sodDetail },
   { title: "We inspect the result", copy: "We check coverage, workmanship and any areas that need correction.", image: photo.qualityInspection },
   { title: "We guide maintenance", copy: "We explain watering, care and follow-up needed for successful establishment.", image: photo.aftercareIrrigation },
 ];
@@ -36,7 +39,7 @@ export default function Home() {
 
       <section id="about" className="difference-section">
         <div className="difference-image"><Image src={photo.siteAssessment} alt="Technician assessing site conditions" fill sizes="(max-width:900px) 100vw, 50vw" /></div>
-        <div className="difference-copy"><p className="eyebrow light">Why GreenSprout?</p><h2>Site assessment and service recommendations.</h2><p>Every site is different. We check the ground, explain the available options and help you choose a solution that suits your needs and budget.</p>
+        <div className="difference-copy"><p className="eyebrow light">Why GreenSprout?</p><h2>Site assessment and service recommendations.</h2><p>GreenSprout provides <Link href="/services/hydroseeding">hydroseeding in Kenya</Link>, <Link href="/services/erosion-control">erosion control</Link> and lawn establishment. We assess your ground and recommend a solution suited to your project and budget.</p>
           <div className="difference-points"><p><Check />Advice based on your actual site</p><p><Check />Clear costs and responsibilities</p><p><Check />Support from planning to maintenance</p></div>
           <ButtonLink href="/quote?service=site-assessment" label="Book a site visit" variant="light" />
         </div>

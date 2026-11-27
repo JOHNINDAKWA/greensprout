@@ -6,7 +6,7 @@ import { getService } from "@/data/services";
 import { SITE_NAME } from "@/lib/seo";
 
 const pageNames: Record<string, string> = {
-  "/": "Grow grass. Protect soil. Improve land.",
+  "/": "Hydroseeding & land solutions in Kenya",
   "/services": "Practical land solutions",
   "/industries": "Land solutions for every sector",
   "/consulting": "Better decisions begin on the ground",
@@ -40,7 +40,7 @@ export async function GET(request: Request) {
         GREENSPROUT
       </div>
       <div style={{ display: "flex", maxWidth: 980, flexDirection: "column", gap: 20 }}>
-        <div style={{ display: "flex", color: "#b9dc91", fontSize: 18, fontWeight: 700, letterSpacing: 4 }}>LAWN CARE · SOD INSTALLATION · SITE CONSULTING</div>
+        <div style={{ display: "flex", color: "#b9dc91", fontSize: 18, fontWeight: 700, letterSpacing: 4 }}>HYDROSEEDING · EROSION CONTROL · LANDSCAPING</div>
         <div style={{ display: "flex", fontSize: size, fontWeight: 700, letterSpacing: -3, lineHeight: 1.05 }}>{title}</div>
       </div>
       <div style={{ display: "flex", width: "100%", paddingTop: 22, borderTop: "2px solid rgba(255,255,255,.35)", justifyContent: "space-between", color: "#e6f2dc", fontSize: 22 }}>

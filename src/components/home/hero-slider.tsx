@@ -13,7 +13,7 @@ const slides = [
     alt: "Hydroseeding equipment applying a slurry to prepared ground",
     label: "Hydroseeding",
     title: <>Hydroseeding<br /><em>fast green cover.</em></>,
-    copy: "Establish grass on prepared land with hydroseeding, a practical solution for large landscapes and difficult sites.",
+    copy: "Professional hydroseeding in Kenya for large landscapes, lawns, slopes and difficult sites.",
   },
   {
     image: photo.lawnHero,

@@ -10,7 +10,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { ButtonLink } from "@/components/ui/button-link";
 import { services } from "@/data/services";
 
-export const metadata: Metadata = pageMetadata({ title: "Services", description: "Explore hydroseeding, lawn care, natural sod installation and specialist land services in Kenya.", path: "/services" });
+export const metadata: Metadata = pageMetadata({ title: "Hydroseeding & Landscaping Services in Kenya", description: "Explore hydroseeding, erosion control, lawn care, natural turf installation, revegetation and site assessment services from GreenSprout in Kenya.", path: "/services" });
 
 export default function ServicesPage() {
   return <><SiteHeader/><main>
