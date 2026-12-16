@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
 
 import "./globals.css";
+import { LeadIntentListener } from "@/components/seo/lead-intent-listener";
 import { ScrollToTop } from "@/components/layout/scroll-to-top";
 import { pageMetadata, HOME_TITLE, SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/seo";
 
@@ -38,7 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en-KE" className={manrope.variable}>
       
-      <body><JsonLd data={siteGraph}/><ScrollToTop />{children}</body>
+      <body><JsonLd data={siteGraph}/><ScrollToTop /><LeadIntentListener />{children}</body>
     </html>
   );
 }

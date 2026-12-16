@@ -1,4 +1,5 @@
 "use client";
+import { trackLeadIntent } from "@/lib/lead-events";
 
 import Select, { type SingleValue } from "react-select";
 import { FormEvent, useState } from "react";
@@ -20,6 +21,7 @@ export function ContactForm() {
       "",
       String(form.get("message")),
     ].join("\n"));
+    trackLeadIntent("contact_email_prepared");
     window.location.href = `mailto:info@greensprout.com?subject=${subject}&body=${body}`;
   }
 
@@ -28,7 +30,8 @@ export function ContactForm() {
     <div className="form-row"><label>Email address<input name="email" type="email" autoComplete="email" /></label><label>Project location<input name="location" required placeholder="Town or county" /></label></div>
     <label>What do you need help with?<Select inputId="service-select" classNamePrefix="service-select" options={serviceOptions} value={service} onChange={setService} placeholder="Select a service" isSearchable={false} /><input type="hidden" name="service" value={service?.value ?? "Not selected"} /></label>
     <label>Tell us about the site<textarea name="message" required rows={6} placeholder="Approximate size, current condition and the result you want" /></label>
-    <button type="submit" className="form-submit"><span>Send enquiry</span><span>↗</span></button>
-    <p className="form-note">Submitting opens your email application with the enquiry already prepared.</p>
+    <button type="submit" className="form-submit"><span>Prepare email enquiry</span><span>↗</span></button>
+    <p className="form-note">This opens your email application. Review and send the prepared enquiry there, or contact us directly on WhatsApp.</p>
+  <p className="form-note"><a href="https://wa.me/254700355113">Enquire on WhatsApp</a></p>
   </form>;
 }

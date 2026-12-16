@@ -5,7 +5,7 @@ const country = { "@type": "Country", name: "Kenya" };
 export const siteGraph = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": ["Organization", "LocalBusiness"], "@id": businessId, name: BUSINESS_NAME, alternateName: SITE_NAME,
+    { "@type": "Organization", "@id": businessId, name: BUSINESS_NAME, alternateName: SITE_NAME,
       url: absoluteUrl("/"), logo: absoluteUrl("/brand/greensprout-logo.png"), description: SITE_DESCRIPTION,
       telephone: "+254700355113", email: "info@greensprout.com", areaServed: country,
       hasOfferCatalog: { "@type": "OfferCatalog", name: "Land and landscape services", itemListElement: services.map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", "@id": absoluteUrl(`/services/${s.slug}#service`), name: s.name, url: absoluteUrl(`/services/${s.slug}`) } })) } },

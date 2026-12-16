@@ -12,7 +12,7 @@ const slides = [
     image: photo.hydroHero,
     alt: "Hydroseeding equipment applying a slurry to prepared ground",
     label: "Hydroseeding",
-    title: <>Hydroseeding<br /><em>fast green cover.</em></>,
+    title: <>Hydroseeding in Kenya<br /><em>fast green cover.</em></>,
     copy: "Professional hydroseeding in Kenya for large landscapes, lawns, slopes and difficult sites.",
   },
   {
@@ -48,7 +48,7 @@ export function HeroSlider() {
             <div className="hero-shade" />
             <div className="hero-content">
               <p className="hero-kicker"><span />{slide.label}</p>
-              <h1>{slide.title}</h1>
+              {index === 0 ? <h1>{slide.title}</h1> : <h2 className="hero-slide-heading">{slide.title}</h2>}
               <p>{slide.copy}</p>
               <div className="hero-actions"><ButtonLink href="/quote?service=site-assessment" label="Request a site visit" variant="light" /><ButtonLink href="#solutions" label="See our services" variant="outline" /></div>
             </div>
