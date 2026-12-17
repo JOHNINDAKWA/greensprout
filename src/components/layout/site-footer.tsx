@@ -30,7 +30,7 @@ export function SiteFooter() {
         <div className="footer-lead">
           <Image src="/brand/greensprout-logo.png" alt="GreenSprout Hydroseeding" width={178} height={164} />
           <p>Hydroseeding, erosion control and landscaping services in Kenya.</p>
-          <Link href="mailto:info@greensprout.com" className="footer-email">info@greensprout.com <ArrowUpRight /></Link>
+          <Link href="mailto:greensprouthydroseedingltd@gmail.com" className="footer-email">greensprouthydroseedingltd@gmail.com <ArrowUpRight /></Link>
         </div>
         <div className="footer-links">
           {footerGroups.map((group) => (

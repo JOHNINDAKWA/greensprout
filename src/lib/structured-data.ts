@@ -7,7 +7,7 @@ export const siteGraph = {
   "@graph": [
     { "@type": "Organization", "@id": businessId, name: BUSINESS_NAME, alternateName: SITE_NAME,
       url: absoluteUrl("/"), logo: absoluteUrl("/brand/greensprout-logo.png"), description: SITE_DESCRIPTION,
-      telephone: "+254700355113", email: "info@greensprout.com", areaServed: country,
+      telephone: "+254700355113", email: "greensprouthydroseedingltd@gmail.com", areaServed: country,
       hasOfferCatalog: { "@type": "OfferCatalog", name: "Land and landscape services", itemListElement: services.map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", "@id": absoluteUrl(`/services/${s.slug}#service`), name: s.name, url: absoluteUrl(`/services/${s.slug}`) } })) } },
     { "@type": "WebSite", "@id": absoluteUrl("/#website"), url: absoluteUrl("/"), name: SITE_NAME, alternateName: BUSINESS_NAME, publisher: { "@id": businessId }, inLanguage: "en-KE" },
   ],

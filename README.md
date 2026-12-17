@@ -126,7 +126,7 @@ npm start
 - Image-led About values cards with hover descriptions
 - Direct local-image delivery for easier replacements
 - Image-led process, industry, capability and knowledge cards
-- Official enquiry contacts: 0700 355 113 and info@greensprout.com
+- Official enquiry contacts: 0700 355 113 and greensprouthydroseedingltd@gmail.com
 - Breakpoints for wide and small laptops, tablets, phones and compact phones
 - Keyboard focus and reduced-motion support
 

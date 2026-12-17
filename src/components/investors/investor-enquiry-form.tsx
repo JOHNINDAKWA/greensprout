@@ -24,7 +24,7 @@ export function InvestorEnquiryForm() {
       "",
       String(form.get("message")),
     ].join("\n"));
-    window.location.href = `mailto:info@greensprout.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:greensprouthydroseedingltd@gmail.com?subject=${subject}&body=${body}`;
   }
 
   return <form className="investor-form" onSubmit={submit}>

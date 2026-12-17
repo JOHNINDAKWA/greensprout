@@ -53,7 +53,7 @@ export function QuoteForm({ initialService, initialMethod }: { initialService: s
       ...[["Access, slope or site conditions", "siteConditions"], ["Project stage", "projectStage"], ["Approximate project value", "projectValue"], ["Workshop audience", "workshopAudience"], ["Approximate participants", "participants"], ["Workshop duration", "workshopDuration"], ["Vegetation and approximate height", "vegetation"], ["Tractor and mower access", "mowerAccess"], ["Preferred handling of cut material", "materialHandling"]].filter(([,key]) => form.get(key)).map(([label,key]) => `${label}: ${value(key)}`),
     ].join("\n");
     trackLeadIntent("quote_email_prepared");
-    window.location.href = `mailto:info@greensprout.com?subject=${encodeURIComponent(`GreenSprout quote request — ${service.label}`)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:greensprouthydroseedingltd@gmail.com?subject=${encodeURIComponent(`GreenSprout quote request — ${service.label}`)}&body=${encodeURIComponent(body)}`;
   }
 
   return <form className="p5-quote-form" onSubmit={submit}>
@@ -71,7 +71,7 @@ export function QuoteForm({ initialService, initialMethod }: { initialService: s
     {service.value === "training" && <div className="p12-workshop-fields"><label>Who is the workshop for?<input name="workshopAudience" placeholder="For example: grounds staff or county team"/></label><div className="p5-form-row"><label>Approximate participants<input name="participants" inputMode="numeric" placeholder="Number of people"/></label><label>Preferred duration<input name="workshopDuration" placeholder="One day, two days or unsure"/></label></div></div>}
     <label>What is happening on the site, and what result do you want? *<textarea name="brief" required rows={5} placeholder="For example: bare soil on a slope, or a lawn needed for a new property"/></label>
     <button className="p5-submit" type="submit">Prepare my enquiry <span aria-hidden="true">↗</span></button>
-    <p className="p5-form-help">This opens your email app with your details ready to send to info@greensprout.com. Review and send the message there; this website does not submit or store your details. You can attach photos or plans to that email. See our <a href="/privacy">Privacy notice</a>.</p>
+    <p className="p5-form-help">This opens your email app with your details ready to send to greensprouthydroseedingltd@gmail.com. Review and send the message there; this website does not submit or store your details. You can attach photos or plans to that email. See our <a href="/privacy">Privacy notice</a>.</p>
   <p className="p5-form-help"><a href="https://wa.me/254700355113">Prefer WhatsApp? Discuss your quotation with GreenSprout.</a></p>
   </form>;
 }
