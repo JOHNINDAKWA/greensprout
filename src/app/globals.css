@@ -1011,3 +1011,218 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
     transform: translateY(-50%);
   }
 }
+
+/* BEGIN GREENSPROUT MOBILE HERO LAYOUT */
+/* Mobile only: image first, dark forest-green copy panel, one primary CTA. */
+@media (max-width: 900px) {
+  /* Overview pages, all dynamic detail pages and the two dedicated lawn/turf layouts. */
+  :is(.investor-hero,.services-hero,.service-hero,.industries-hero,.industry-hero,.lsp-hero,.future-hero) {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto auto;
+    min-height: 0;
+    background: #0d3b1c;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  /* The existing Next.js fill images become in-flow, full-width 16:9 pictures. */
+  :is(.investor-hero,.services-hero,.service-hero,.industries-hero,.industry-hero,.lsp-hero,.future-hero) > img,
+  .hero-section .hero-slide > img {
+    position: relative !important;
+    inset: auto !important;
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    object-position: 50% 50%;
+    max-width: 100%;
+    flex: none;
+  }
+  .investor-hero > img { object-position: 50% 65%; }
+
+  /* No dark wash over the photographs themselves. */
+  :is(.investor-hero,.services-hero,.service-hero,.industries-hero,.industry-hero,.lsp-hero,.future-hero)
+    > :is(.investor-hero-shade,.services-hero-shade,.service-hero-shade,.industries-hero-shade,.industry-hero-shade,.lsp-hero-shade,.future-hero-shade),
+  .hero-section .hero-shade {
+    display: none;
+  }
+
+  :is(.investor-hero,.services-hero,.service-hero,.industries-hero,.industry-hero,.lsp-hero,.future-hero)
+    > :is(.investor-hero-content,.services-hero-content,.service-hero-content,.industries-hero-content,.industry-hero-content,.lsp-hero-inner,.future-hero-inner),
+  .hero-section .hero-slide > .hero-content {
+    position: relative;
+    inset: auto;
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 2.5rem var(--page-pad) 3.25rem;
+    background: #0d3b1c;
+    color: #fff;
+    z-index: 1;
+    overflow-wrap: break-word;
+  }
+
+  :is(.investor-hero,.services-hero,.service-hero,.industries-hero,.industry-hero,.lsp-hero,.future-hero) h1,
+  .hero-section .hero-content :is(h1,.hero-slide-heading) {
+    max-width: 19ch;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2.45rem,8.4vw,4.4rem);
+    font-weight: 520;
+    line-height: 1.04;
+    letter-spacing: -.055em;
+    text-wrap: balance;
+  }
+  .hero-section .hero-content :is(h1,.hero-slide-heading) em,
+  .investor-hero h1 em { color: #b9dc91; }
+
+  :is(.investor-hero-content,.services-hero-content,.service-hero-content,.industries-hero-content,.industry-hero-content,.lsp-hero-inner,.future-hero-inner) > p:not(.eyebrow),
+  .hero-section .hero-content > p:not(.hero-kicker) {
+    color: #fff;
+    max-width: 43rem;
+    margin: 1.2rem 0 0;
+    font-size: clamp(1rem,2.3vw,1.16rem);
+    line-height: 1.65;
+  }
+  .future-hero-inner > .future-flag { margin-bottom: 1rem; }
+
+  /* One action below the copy. Secondary desktop actions are hidden on mobile. */
+  .hero-section .hero-actions,
+  .investor-hero .investor-actions,
+  .lsp-hero .lsp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+  .hero-section .hero-actions > .brand-button--outline,
+  .investor-hero .investor-actions > a:not(.brand-button),
+  .lsp-hero .lsp-actions > a:not(.brand-button),
+  .industries-hero .section-scroll-cue {
+    display: none;
+  }
+  .hero-section .hero-actions > .brand-button,
+  :is(.investor-hero,.services-hero,.service-hero,.industries-hero,.industry-hero,.lsp-hero,.future-hero) .brand-button {
+    width: fit-content;
+    max-width: 100%;
+    flex: none;
+  }
+  :is(.service-hero-content,.industry-hero-content,.industries-hero-content,.future-hero-inner) > .brand-button {
+    margin-top: 1.5rem;
+  }
+
+  /* The solutions index has a single existing scroll link. Style it as the primary button. */
+  .services-hero .section-scroll-cue {
+    display: inline-flex;
+    min-height: 3rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 1.5rem 0 0;
+    gap: 0;
+    align-items: stretch;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background: #fff;
+    color: #142016;
+    font-size: .84rem;
+    font-weight: 750;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  .services-hero .section-scroll-cue > span:first-child {
+    display: flex;
+    padding: .8rem 1rem;
+    min-width: 0;
+    align-items: center;
+  }
+  .services-hero .section-scroll-cue .section-scroll-cue-arrow {
+    display: grid;
+    width: 3rem;
+    height: auto;
+    flex: 0 0 3rem;
+    align-self: stretch;
+    border: 0;
+    border-left: 1px solid #e1e9dc;
+    border-radius: 0;
+    color: #175329;
+    animation: none;
+  }
+  .services-hero .section-scroll-cue:is(:hover,:focus-visible) { background: #b9dc91; }
+
+  /* Home retains the existing three slides and timer. Grid overlap reserves
+     enough height for every slide and keeps invisible slides non-interactive. */
+  .hero-section {
+    padding: 0;
+    background: #0d3b1c;
+  }
+  .hero-section .hero-frame {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    min-height: 0;
+    background: #0d3b1c;
+  }
+  .hero-section .hero-slide {
+    position: relative;
+    inset: auto;
+    grid-area: 1/1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    pointer-events: none;
+  }
+  .hero-section .hero-slide.active {
+    pointer-events: auto;
+  }
+  .hero-section .hero-slide > .hero-content {
+    flex: 1;
+  }
+
+  /* Slide selection stays on the picture, not alongside the single CTA. */
+  .hero-section .hero-controls {
+    top: calc(56.25vw - 3.5rem);
+    right: .75rem;
+    bottom: auto;
+    gap: .2rem;
+    align-items: center;
+    padding: .12rem .3rem;
+    border-radius: 3px;
+    background: rgba(5,32,16,.82);
+  }
+  .hero-section .hero-controls button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  /* Keep the licensed investor image credit visible on the photo rather
+     than on the copy or below its action. */
+  .investor-hero > .hero-photo-credit {
+    position: relative;
+    grid-row: 1;
+    grid-column: 1;
+    justify-self: end;
+    align-self: end;
+    right: auto;
+    bottom: auto;
+    margin: 0 .6rem .6rem;
+    max-width: calc(100% - 1.2rem);
+    font-size: .62rem;
+    z-index: 2;
+  }
+}
+/* END GREENSPROUT MOBILE HERO LAYOUT */
