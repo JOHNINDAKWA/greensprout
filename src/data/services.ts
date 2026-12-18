@@ -56,7 +56,7 @@ export const services: Service[] = [
     idealFor: ["Road embankments", "Construction sites", "Steep residential compounds", "Drainage channels", "River and water edges", "Bare soil exposed to heavy rain"],
     benefits: ["Reduces soil loss", "Protects slopes and nearby property", "Slows damaging surface runoff", "Supports vegetation establishment", "Improves the appearance of disturbed areas", "Can combine natural and structural methods"],
     process: [{title:"Inspect",copy:"We identify erosion signs, slope conditions and water paths."},{title:"Measure risk",copy:"We assess severity, soil type and areas needing urgent protection."},{title:"Design",copy:"We select suitable control and vegetation methods."},{title:"Prepare",copy:"The slope and drainage paths are prepared safely."},{title:"Install",copy:"The agreed erosion-control materials are installed."},{title:"Monitor",copy:"We check performance after rainfall and vegetation growth."}],
-    heroImage: photo.erosionRunoff, gallery: [photo.erosionRunoff, photo.erosionMatting, photo.roadsideRevegetation],
+    heroImage: photo.hydroSlope, gallery: [photo.erosionRunoff, photo.hydroApplication, photo.roadsideRevegetation],
     idealImages: [photo.erosionMatting, photo.erosionRunoff, photo.erosionRunoff, photo.erosionMatting, photo.erosionRunoff, photo.erosionRunoff],
     processImages: [photo.erosionRunoff, photo.siteAssessment, photo.projectPlanning, photo.soilPreparation, photo.erosionMatting, photo.qualityInspection]
   },
@@ -80,7 +80,7 @@ export const services: Service[] = [
     process: [{title:"Understand damage",copy:"We identify compaction, erosion and soil limitations."},{title:"Set an outcome",copy:"We agree on the future use and required vegetation."},{title:"Repair ground",copy:"Shaping and soil improvement are planned."},{title:"Select plants",copy:"Suitable grasses and other species are chosen."},{title:"Establish cover",copy:"The approved revegetation method is implemented."},{title:"Review recovery",copy:"Growth, erosion and maintenance needs are monitored."}],
     heroImage: photo.landRehabilitation, gallery: [photo.erosionRunoff, photo.landRehabilitation, photo.agricultureConservation],
     idealImages: [photo.landRehabilitation, photo.landRehabilitation, photo.agricultureConservation, photo.projectCoordination, photo.erosionRunoff, photo.agricultureConservation],
-    processImages: [photo.erosionRunoff, photo.siteAssessment, photo.soilPreparation, photo.agricultureConservation, photo.landRehabilitation, photo.qualityInspection]
+    processImages: [photo.erosionRunoff, photo.siteAssessment, photo.soilPreparation, photo.grassSurvey, photo.landRehabilitation, photo.qualityInspection]
   },
   {
     slug: "site-assessment", name: "Site assessment", short: "A technical visit that identifies the conditions, risks and information needed before choosing a solution.",
@@ -89,9 +89,9 @@ export const services: Service[] = [
     idealFor: ["Clients unsure which service they need", "Large or complex sites", "Sloping land", "Projects preparing budgets", "Sites with previous establishment failure", "Contractors needing technical direction"],
     benefits: ["Clearer project decisions", "Early identification of site risks", "More accurate quantities and budget", "Reduced chance of choosing the wrong method", "A written basis for contractor discussions", "Defined next steps"],
     process: [{title:"Client brief",copy:"We understand the problem and expected result."},{title:"Site walk",copy:"We inspect terrain, soil, water and access."},{title:"Measurements",copy:"We record the approximate area and important levels."},{title:"Analysis",copy:"We compare suitable methods and constraints."},{title:"Recommendation",copy:"We explain the proposed solution and priorities."},{title:"Report",copy:"The agreed assessment output is shared with the client."}],
-    heroImage: photo.siteAssessment, gallery: [photo.siteAssessment, photo.soilSample, photo.erosionRunoff],
+    heroImage: photo.siteAssessment, gallery: [photo.siteAssessment, photo.soilLaboratory, photo.waterAssessment],
     idealImages: [photo.siteAssessment, photo.siteAssessment, photo.erosionRunoff, photo.projectCoordination, photo.soilSample, photo.siteAssessment],
-    processImages: [photo.projectCoordination, photo.siteAssessment, photo.soilSample, photo.projectPlanning, photo.siteAssessment, photo.qualityInspection]
+    processImages: [photo.projectCoordination, photo.waterAssessment, photo.grassSurvey, photo.soilLaboratory, photo.soilSample, photo.qualityInspection]
   },
   {
     slug: "project-support", name: "Project support", short: "Planning, coordination, supervision and quality checks that help landscape work follow the agreed plan.",

@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { footerGroups } from "@/data/site";
 import { ShareActions } from "@/components/ui/share-actions";
+import { SocialLinks } from "@/components/ui/social-links";
 
 export function SiteFooter() {
   const footerHref = (label: string) => {
@@ -31,6 +32,7 @@ export function SiteFooter() {
           <Image src="/brand/greensprout-logo.png" alt="GreenSprout Hydroseeding" width={178} height={164} />
           <p>Hydroseeding, erosion control and landscaping services in Kenya.</p>
           <Link href="mailto:greensprouthydroseedingltd@gmail.com" className="footer-email">greensprouthydroseedingltd@gmail.com <ArrowUpRight /></Link>
+          <div className="footer-social"><h2>Follow GreenSprout</h2><SocialLinks /></div>
         </div>
         <div className="footer-links">
           {footerGroups.map((group) => (
@@ -47,7 +49,7 @@ export function SiteFooter() {
         <ShareActions />
       </div>
       <div className="page-shell footer-legal">
-        <p>© {new Date().getFullYear()} GreenSprout Hydroseeding. All rights reserved.</p>
+        <div className="footer-copyright"><p>© {new Date().getFullYear()} GreenSprout Hydroseeding. All rights reserved.</p><p className="footer-image-note">Images show representative applications and site conditions, not completed GreenSprout projects or staff.</p></div>
         <div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="#top">Back to top ↑</Link></div>
       </div>
     </footer>

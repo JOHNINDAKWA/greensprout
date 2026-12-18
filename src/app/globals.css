@@ -762,3 +762,25 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 .footer-email, .contact-option-grid > a[href^="mailto:"], .investor-direct a[href^="mailto:"] { min-width: 0; max-width: 100%; }
 .footer-email svg, .investor-direct a[href^="mailto:"] svg { flex-shrink: 0; }
 .contact-option-grid > a[href^="mailto:"] strong, .p5-form-help { overflow-wrap: anywhere; }
+
+/* Official company profile links; separate from the existing page share buttons. */
+.social-links { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; }
+.social-links a { display:inline-flex; min-height:44px; align-items:center; justify-content:center; gap:.5rem; padding:.55rem .8rem; border:1px solid currentColor; color:inherit; font-size:.85rem; font-weight:750; line-height:1.2; text-decoration:none; transition:background .2s,color .2s,border-color .2s; }
+.social-links a svg { width:1.1rem; height:1.1rem; flex:none; }
+.social-links a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.footer-social { margin-top:1.6rem; }
+.footer-social h2,.drawer-social h2 { margin:0 0 .7rem; color:#b9dc91; font-size:.73rem; font-weight:850; text-transform:uppercase; letter-spacing:.08em; }
+.site-footer .social-links a,.drawer-social .social-links a { color:#fff; border-color:rgba(255,255,255,.55); }
+.site-footer .social-links a:hover,.drawer-social .social-links a:hover { background:#b9dc91; border-color:#b9dc91; color:#0d3b1c; }
+.drawer-social { padding:1.2rem; border-top:1px solid rgba(255,255,255,.35); }
+.contact-social { display:flex; align-items:center; justify-content:space-between; gap:1.25rem; flex-wrap:wrap; padding:1.25rem 1.8rem; margin-top:1rem; border:1px solid #d4e3cc; background:#f0f7ec; }
+.contact-social h2 { margin:0 0 .35rem; font-size:1.2rem; color:#175329; }
+.contact-social p { margin:0; font-size:.88rem; color:#223522; }
+.contact-social .social-links a { color:#175329; }
+.contact-social .social-links a:hover { background:#175329; color:#fff; border-color:#175329; }
+.footer-legal .footer-copyright { display:flex; flex-direction:column; gap:.4rem; max-width:44rem; }
+.footer-image-note { color:#e2eedb; font-size:.72rem; line-height:1.5; }
+@media(max-width:680px) {
+  .contact-social { padding:1.2rem; }
+  .hero-slide:first-child img { object-position:34% center; }
+}

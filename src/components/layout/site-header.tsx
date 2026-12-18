@@ -10,6 +10,7 @@ import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { useEffect, useState } from "react";
 
 import { navigation } from "@/data/site";
+import { SocialLinks } from "@/components/ui/social-links";
 
 export function SiteHeader() {
   const [activeDesktop, setActiveDesktop] = useState<string | null>(null);
@@ -138,6 +139,7 @@ export function SiteHeader() {
                 ))}
               </nav>
               <div className="drawer-contact"><p>Have a site in mind?</p><Dialog.Close asChild><Link href="/quote">Get a quote <span>↗</span></Link></Dialog.Close></div>
+              <div className="drawer-social"><h2>Follow GreenSprout</h2><SocialLinks /></div>
             </Dialog.Content>
           </Dialog.Portal>
         </Dialog.Root>

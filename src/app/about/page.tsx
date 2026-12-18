@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({ title: "About GreenSprout Hydro
 
 export default function AboutPage() {
   return <><SiteHeader /><main>
-    <section className="inner-hero"><Image src={photo.agricultureConservation} alt="Contour vegetation protecting farmland in Kenya" fill priority sizes="100vw" /><div className="inner-hero-shade"/><div className="page-shell inner-hero-content"><p className="eyebrow light">About GreenSprout</p><h1>About GreenSprout and our services.</h1><p>GreenSprout helps clients understand their site, choose the right solution and carry out the work properly.</p></div></section>
+    <section className="inner-hero"><Image src={photo.landRehabilitation} alt="A green landscape beneath distant mountains" fill priority sizes="100vw" /><div className="inner-hero-shade"/><div className="page-shell inner-hero-content"><p className="eyebrow light">About GreenSprout</p><h1>About GreenSprout and our services.</h1><p>GreenSprout helps clients understand their site, choose the right solution and carry out the work properly.</p></div></section>
 
     <section className="about-intro"><div className="page-shell about-intro-grid"><div><p className="eyebrow">Who we are</p><h2>Site assessments, lawn care and landscaping in Kenya.</h2></div><div><p>Many clients need healthy grass, stable slopes or better-looking grounds, but they may not know which method will work. That is where GreenSprout comes in.</p><p>We inspect the site, explain the options in clear language and provide the level of support the project needs—from one consultation to full project coordination.</p><ButtonLink href="/contact" label="Talk to GreenSprout" /></div></div></section>
 

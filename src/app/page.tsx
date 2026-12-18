@@ -18,7 +18,7 @@ const process = [
   { title: "We inspect the site", copy: "We check the soil, slope, drainage, access and size of the area.", image: photo.siteAssessment },
   { title: "We prepare a clear plan", copy: "You receive the recommended method, materials, cost and work plan.", image: photo.projectPlanning },
   { title: "We prepare the site", copy: "The ground is cleared, shaped and prepared for healthy vegetation growth.", image: photo.soilPreparation },
-  { title: "We carry out the work", copy: "The agreed hydroseeding, lawn or turf work is completed against the site plan.", image: photo.sodDetail },
+  { title: "We carry out the work", copy: "The agreed hydroseeding, lawn or turf work is completed against the site plan.", image: photo.hydroApplication },
   { title: "We inspect the result", copy: "We check coverage, workmanship and any areas that need correction.", image: photo.qualityInspection },
   { title: "We guide maintenance", copy: "We explain watering, care and follow-up needed for successful establishment.", image: photo.aftercareIrrigation },
 ];
@@ -38,7 +38,7 @@ export default function Home() {
       <SolutionsCarousel />
 
       <section id="about" className="difference-section">
-        <div className="difference-image"><Image src={photo.siteAssessment} alt="Technician assessing site conditions" fill sizes="(max-width:900px) 100vw, 50vw" /></div>
+        <div className="difference-image"><Image src={photo.siteAssessment} alt="Field team taking a soil core sample" fill sizes="(max-width:900px) 100vw, 50vw" /></div>
         <div className="difference-copy"><p className="eyebrow light">Why GreenSprout?</p><h2>Site assessment and service recommendations.</h2><p>GreenSprout provides <Link href="/services/hydroseeding">hydroseeding in Kenya</Link>, <Link href="/services/erosion-control">erosion control</Link> and lawn establishment. We assess your ground and recommend a solution suited to your project and budget.</p>
           <div className="difference-points"><p><Check />Advice based on your actual site</p><p><Check />Clear costs and responsibilities</p><p><Check />Support from planning to maintenance</p></div>
           <ButtonLink href="/quote?service=site-assessment" label="Book a site visit" variant="light" />
@@ -62,12 +62,12 @@ export default function Home() {
         <div className="standalone-card"><div><h3>Only need one service?</h3><p>Book a consultation, site survey, soil-testing coordination, BOQ, supervision visit, quality inspection or training workshop separately.</p></div><ButtonLink href="/consulting" label="Explore consulting" /></div>
       </div></section>
 
-      <section className="featured-section"><Image src={photo.soilPreparation} alt="Workers preparing soil for planting" fill sizes="100vw" /><div className="featured-shade" /><div className="page-shell featured-content"><p className="eyebrow light">Plan before spending</p><h2>Site assessment and planning before installation.</h2><p>We help you avoid the wrong grass, poor soil preparation, incorrect quantities and weak follow-up.</p><ButtonLink href="/quote" label="Plan your project" variant="light" /></div></section>
+      <section className="featured-section"><Image src={photo.soilSample} alt="Soil sample being examined before planting" fill sizes="100vw" /><div className="featured-shade" /><div className="page-shell featured-content"><p className="eyebrow light">Plan before spending</p><h2>Site assessment and planning before installation.</h2><p>We help you avoid the wrong grass, poor soil preparation, incorrect quantities and weak follow-up.</p><ButtonLink href="/quote" label="Plan your project" variant="light" /></div></section>
 
       <section className="capability-section"><div className="page-shell">
         <div className="center-heading"><p className="eyebrow">How we help</p><h2>Assessment, planning, coordination and quality checks.</h2></div>
         <div className="capability-cards">
-          {[{icon:MapPin,title:"Site assessment",copy:"We visit the site and identify the conditions that will affect the work.",image:photo.siteAssessment},{icon:Ruler,title:"Project planning",copy:"We define the method, materials, quantities, budget and work schedule.",image:photo.projectPlanning},{icon:Users,title:"Project coordination",copy:"We help organise suppliers, contractors, meetings and progress updates.",image:photo.projectCoordination},{icon:ShieldCheck,title:"Quality checks",copy:"We inspect the work, identify problems early and guide the final handover.",image:photo.qualityInspection}].map(({icon:Icon,title,copy,image})=><article key={title}><div className="capability-image"><Image src={image} alt={title} fill sizes="(max-width:760px) 100vw, 25vw" /><span><Icon /></span></div><h3>{title}</h3><p>{copy}</p></article>)}
+          {[{icon:MapPin,title:"Site assessment",copy:"We visit the site and identify the conditions that will affect the work.",image:photo.grassSurvey},{icon:Ruler,title:"Project planning",copy:"We define the method, materials, quantities, budget and work schedule.",image:photo.projectPlanning},{icon:Users,title:"Project coordination",copy:"We help organise suppliers, contractors, meetings and progress updates.",image:photo.projectCoordination},{icon:ShieldCheck,title:"Quality checks",copy:"We inspect the work, identify problems early and guide the final handover.",image:photo.qualityInspection}].map(({icon:Icon,title,copy,image})=><article key={title}><div className="capability-image"><Image src={image} alt={title} fill sizes="(max-width:760px) 100vw, 25vw" /><span><Icon /></span></div><h3>{title}</h3><p>{copy}</p></article>)}
         </div>
       </div></section>
 

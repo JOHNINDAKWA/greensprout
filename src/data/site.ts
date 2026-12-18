@@ -28,3 +28,9 @@ export const footerGroups = [
   { title: "Consulting", links: ["Consultation", "Site assessment", "Bronze package", "Silver package", "Gold package"] },
   { title: "Explore", links: ["Home", "Industries", "Guides & Advice", "Get a quote", "About GreenSprout", "Investors", "Contact"] },
 ];
+
+// Official GreenSprout social profiles (not share-dialog URLs).
+export const socialProfiles = {
+  instagram: "https://www.instagram.com/greensprouthydroseeding/",
+  linkedin: "https://www.linkedin.com/company/greensprout-hydroseeding-ltd/",
+} as const;
