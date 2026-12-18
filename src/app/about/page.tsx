@@ -21,7 +21,7 @@ export default function AboutPage() {
 
     <section className="about-founder" aria-labelledby="founder-heading">
       <div className="page-shell about-founder-grid">
-        <figure className="about-founder-photo"><Image src={photo.founderPortrait} alt="Maggie Nyambura, founder of GreenSprout Hydroseeding" fill sizes="(max-width:760px) 90vw, 38vw" /></figure>
+        <figure className="about-founder-photo"><Image src={photo.founderField} alt="Illustrative portrait of Maggie Nyambura wearing a white safety helmet and orange high-visibility field jacket" fill sizes="(max-width:760px) 90vw, 43vw" /><figcaption className="founder-field-caption">AI-generated field portrait</figcaption></figure>
         <div className="about-founder-copy">
           <p className="eyebrow">Meet our founder</p>
           <h2 id="founder-heading">A vision for a greener Kenya.</h2>

@@ -42,3 +42,7 @@ The founder images are the three supplied portraits identified by the company as
 | founder/maggie-nyambura-reflection.webp | WhatsApp Image 2026-12-15 at 14.57.44.webp |
 
 The online Kenya photographs are geographic context, not GreenSprout project locations. The supplied service examples remain illustrative; confirm rights before publishing. The watermarked erosion-control example and the image showing another hydroseeding company's name were not included. The original founder portraits were copied without retouching or resampling. Supplied service images retain their native pixel dimensions. No imagery is presented as a GreenSprout completion, asset, or before/after result unless independently verified.
+
+## Founder field portrait — December 18, 2026
+
+`founder/maggie-nyambura-field.webp` is a 1536 × 1024 AI-generated composite, created using supplied photographs of Maggie Nyambura and a supplied construction-field scene reference. It illustrates her in safety clothing, not an actual visit, completed project, fleet or facilities. The About page founder section and the dedicated founder-page hero identify it as an AI-generated field portrait. Her original studio photos remain available; the existing real studio portrait is retained in the founder page metadata and Person structured data. Confirm permission to publish the source photography and obtain Maggie’s approval of her likeness before deployment.

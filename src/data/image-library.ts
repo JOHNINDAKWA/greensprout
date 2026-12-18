@@ -39,6 +39,7 @@ export const photo = {
   investorHero: `${refined}/investor-isiolo-marsabit-highway.webp`,
   contactHero: `${refined}/landscape-lawn.webp`,
   hydroEarthworks: `${refined}/hydroseeding-red-soil.webp`,
+  founderField: `${founder}/maggie-nyambura-field.webp`,
   founderPortrait: `${founder}/maggie-nyambura-portrait.webp`,
   founderStanding: `${founder}/maggie-nyambura-standing.webp`,
   founderReflection: `${founder}/maggie-nyambura-reflection.webp`,

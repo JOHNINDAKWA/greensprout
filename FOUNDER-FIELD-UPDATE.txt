@@ -1,0 +1,9 @@
+GreenSprout founder & contact design patch — field portrait revision
+
+This is the full updated version of greensprout-founder-contact-design-patch.zip, including the new founder field portrait on /about and /about/maggie-nyambura. It supersedes that earlier ZIP.
+
+Extract the archive into the existing GreenSprout project root (the folder containing package.json), merge the src and public folders and overwrite the matching patch files. Preserve all other files. If you have independently edited any of the patch files since the earlier patch, merge your changes rather than overwriting them.
+
+Run npm run dev and check both pages on desktop and mobile. Run npm run build before committing and pushing your changes to deploy through the existing hosting setup.
+
+The new portrait is illustrative, not a record of an actual field visit.

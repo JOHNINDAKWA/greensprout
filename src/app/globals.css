@@ -806,9 +806,10 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 .about-picture-image img { object-position:50% 50%; }
 
 .about-founder { padding-block:var(--section-pad); background:#f0f5ea; }
-.about-founder-grid { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1fr); align-items:center; gap:clamp(2rem,6vw,7rem); }
-.about-founder-photo { position:relative; width:100%; max-width:31rem; aspect-ratio:4/5; margin:0; overflow:hidden; background:#e1ecd9; border-radius:2px; box-shadow:12px 12px 0 #c6dfac; }
-.about-founder-photo img { object-fit:cover; object-position:center 34%; }
+.about-founder-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(2rem,5vw,6rem); }
+.about-founder-photo { position:relative; width:100%; max-width:40rem; aspect-ratio:3/2; margin:0; overflow:hidden; background:#e1ecd9; border-radius:2px; box-shadow:12px 12px 0 #c6dfac; }
+.about-founder-photo img { object-fit:cover; object-position:center; }
+.founder-field-caption { position:absolute; z-index:1; right:.6rem; bottom:.6rem; margin:0; padding:.3rem .6rem; border-radius:2px; background:rgba(9,30,18,.87); color:#fff; font-size:.68rem; line-height:1.4; }
 .about-founder-copy { min-width:0; padding-block:1rem; }
 .about-founder-copy h2,.founder-story h2,.founder-team h2,.founder-vision-copy h2 { margin:0; color:#175329; font-size:clamp(2.5rem,4.5vw,4.7rem); font-weight:520; line-height:1.04; letter-spacing:-.055em; text-wrap:balance; }
 .about-founder-copy h2 { max-width:16ch; }
@@ -818,7 +819,7 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 .about-founder-copy .brand-button { margin-top:1.2rem; }
 
 .founder-hero { background:#10391e; color:#fff; overflow:hidden; }
-.founder-hero-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); align-items:stretch; gap:clamp(2.5rem,5vw,6rem); }
+.founder-hero-grid { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); align-items:center; gap:clamp(2rem,4vw,5rem); }
 .founder-hero-copy { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding-block:clamp(4rem,7vw,7rem); min-width:0; }
 .founder-back { display:inline-flex; align-items:center; gap:.5rem; margin-bottom:clamp(2rem,5vw,4rem); color:#d8efca; font-weight:700; font-size:.88rem; }
 .founder-back:hover { text-decoration:underline; }
@@ -826,8 +827,8 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 .founder-role { margin:1.4rem 0 .8rem; color:#cdeaac; font-size:clamp(1.05rem,1.6vw,1.35rem); font-weight:750; }
 .founder-lead { max-width:31rem; margin:.6rem 0 1.8rem; font-size:clamp(1.1rem,1.55vw,1.3rem); line-height:1.6; color:#f0f6ed; }
 .founder-scroll { display:inline-flex; gap:.75rem; align-items:center; padding-bottom:.45rem; border-bottom:1px solid #cdeaac; color:#cdeaac; font-weight:800; }
-.founder-hero-photo { position:relative; min-height:clamp(34rem,49vw,50rem); margin:0; background:#122b40; }
-.founder-hero-photo img { object-fit:cover; object-position:center 30%; }
+.founder-hero-photo { position:relative; width:100%; aspect-ratio:3/2; margin:0; overflow:hidden; border-radius:3px; background:#122b40; box-shadow:0 18px 50px rgba(0,0,0,.18); }
+.founder-hero-photo img { object-fit:cover; object-position:center; }
 .founder-story { padding-block:var(--section-pad); background:#fff; }
 .founder-story-grid { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1fr); gap:clamp(2rem,8vw,8rem); }
 .founder-story-grid h2 { max-width:15ch; }
@@ -907,10 +908,10 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 }
 @media(max-width:760px) {
   .about-founder-grid,.founder-hero-grid,.founder-story-grid,.founder-team-grid,.founder-principle-grid,.contact-section-heading { grid-template-columns:1fr; }
-  .about-founder-photo { width:min(95%,30rem); }
+  .about-founder-photo { width:calc(100% - 12px); max-width:40rem; }
   .founder-hero-copy { padding-block:2.7rem 1rem; }
   .founder-hero-grid { gap:1.5rem; }
-  .founder-hero-photo { min-height:0; aspect-ratio:2/3; max-height:36rem; }
+  .founder-hero-photo { aspect-ratio:3/2; margin-bottom:2rem; }
   .founder-hero h1 { font-size:clamp(3.25rem,12vw,5rem); }
   .founder-back { margin-bottom:2rem; }
   .founder-story-grid,.founder-team-grid { gap:1.5rem; }

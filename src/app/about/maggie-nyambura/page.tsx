@@ -34,7 +34,7 @@ export default function FounderPage() {
             <p className="founder-lead">Building a greener future through innovation, collaboration and a passion for the land.</p>
             <a className="founder-scroll" href="#her-story">Her story <ArrowUpRight size={18}/></a>
           </div>
-          <figure className="founder-hero-photo"><Image src={photo.founderStanding} alt="Maggie Nyambura smiling in a blue suit" fill priority sizes="(max-width:760px) 100vw, 44vw"/></figure>
+          <figure className="founder-hero-photo"><Image src={photo.founderField} alt="Illustrative portrait of Maggie Nyambura smiling in field safety clothing with machinery in the background" fill priority sizes="(max-width:760px) 100vw, 52vw"/><figcaption className="founder-field-caption">AI-generated field portrait</figcaption></figure>
         </div>
       </section>
       <section id="her-story" className="founder-story">
