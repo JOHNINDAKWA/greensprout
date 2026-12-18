@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 @theme inline {
   --font-sans: var(--font-manrope), Arial, sans-serif;
@@ -956,3 +956,18 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
   .founder-women-photo { justify-self:start; width:calc(100% - 12px); max-width:28rem; }
 }
 
+@media (min-width: 901px) and (min-height: 651px) {
+  .about-hero-refined .inner-hero-content {
+    padding-top: clamp(6rem, 8vw, 8.5rem);
+  }
+
+  .about-hero-refined .inner-hero-shade {
+    background: linear-gradient(
+      90deg,
+      rgba(5, 28, 15, 0.88) 0%,
+      rgba(5, 28, 15, 0.72) 35%,
+      rgba(5, 28, 15, 0.40) 65%,
+      rgba(5, 28, 15, 0.05) 100%
+    );
+  }
+}
