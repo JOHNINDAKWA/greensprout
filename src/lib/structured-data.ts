@@ -10,6 +10,7 @@ export const siteGraph = {
       url: absoluteUrl("/"), logo: absoluteUrl("/brand/greensprout-logo.png"), description: SITE_DESCRIPTION,
       telephone: "+254700355113", email: "greensprouthydroseedingltd@gmail.com", areaServed: country,
       sameAs: Object.values(socialProfiles),
+      founder: { "@id": absoluteUrl("/about/maggie-nyambura#person") },
       hasOfferCatalog: { "@type": "OfferCatalog", name: "Land and landscape services", itemListElement: services.map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", "@id": absoluteUrl(`/services/${s.slug}#service`), name: s.name, url: absoluteUrl(`/services/${s.slug}`) } })) } },
     { "@type": "WebSite", "@id": absoluteUrl("/#website"), url: absoluteUrl("/"), name: SITE_NAME, alternateName: BUSINESS_NAME, publisher: { "@id": businessId }, inLanguage: "en-KE" },
   ],

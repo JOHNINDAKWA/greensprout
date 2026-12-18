@@ -11,6 +11,7 @@ export function SiteFooter() {
     if (label === "Home") return "/";
     if (label === "Get a quote") return "/quote";
     if (label === "About GreenSprout") return "/about";
+    if (label === "Meet our founder") return "/about/maggie-nyambura";
     if (label === "Investors") return "/investors";
     if (label === "Contact") return "/contact";
     if (["Bronze package", "Silver package", "Gold package"].includes(label)) return `/consulting#${label.split(" ")[0].toLowerCase()}`;
@@ -49,7 +50,7 @@ export function SiteFooter() {
         <ShareActions />
       </div>
       <div className="page-shell footer-legal">
-        <div className="footer-copyright"><p>© {new Date().getFullYear()} GreenSprout Hydroseeding. All rights reserved.</p><p className="footer-image-note">Images show representative applications and site conditions, not completed GreenSprout projects or staff.</p></div>
+        <div className="footer-copyright"><p>© {new Date().getFullYear()} GreenSprout Hydroseeding. All rights reserved.</p><p className="footer-image-note">Service and landscape images are illustrative, not documentation of completed GreenSprout projects or staff. Founder portraits are identified separately.</p></div>
         <div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="#top">Back to top ↑</Link></div>
       </div>
     </footer>

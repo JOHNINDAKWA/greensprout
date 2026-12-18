@@ -23,7 +23,7 @@ export const services: Service[] = [
     idealFor: ["New residential lawns", "Estates, schools and hotels", "Road verges and embankments", "Large commercial grounds", "Sloping or hard-to-reach areas", "Land that needs fast vegetation cover"],
     benefits: ["Faster coverage of large areas", "More even seed distribution", "Grass varieties selected for the site", "Mulch helps retain moisture", "Suitable for flat land and slopes", "Less labour than traditional hand seeding"],
     process: [{title:"Site visit",copy:"We inspect the soil, slope, drainage, access and size."},{title:"Soil preparation",copy:"The ground is cleared, loosened and improved where necessary."},{title:"Mix preparation",copy:"Seed, water, mulch, fertiliser and approved additives are mixed."},{title:"Application",copy:"The mixture is sprayed evenly over the prepared surface."},{title:"Watering",copy:"A watering schedule supports germination and early growth."},{title:"Follow-up",copy:"We review coverage and advise on mowing, feeding and repairs."}],
-    heroImage: photo.hydroHero, gallery: [photo.hydroMachine, photo.hydroApplication, photo.hydroSlope],
+    heroImage: photo.hydroHero, gallery: [photo.hydroMachine, photo.hydroApplication, photo.hydroEarthworks, photo.hydroSlope],
     idealImages: [photo.landscapeEstate, photo.publicGrounds, photo.hydroSlope, photo.landscapeEstate, photo.hydroSlope, photo.roadsideRevegetation],
     processImages: [photo.siteAssessment, photo.soilPreparation, photo.hydroMachine, photo.hydroApplication, photo.aftercareIrrigation, photo.qualityInspection]
   },
@@ -34,8 +34,8 @@ export const services: Service[] = [
     idealFor: ["Large residential lawns", "Estates and compounds", "Schools and institutions", "Hospitality grounds", "Office campuses", "Regular lawn-care schedules"],
     benefits: ["Neat, even mowing", "Coverage for larger open lawns", "Clipping-handling options", "Attention to access and obstacles", "One-off or planned visits", "Clear site-based quotation"],
     process: [{title:"Tell us about the lawn",copy:"Share the location, area, photos and how often it is cut."},{title:"Assess access",copy:"We check slope, obstacles, grass height and equipment access."},{title:"Agree the finish",copy:"Choose mowing frequency and how clippings should be handled."},{title:"Mow",copy:"We cut suitable open grass and address agreed detail areas."},{title:"Tidy",copy:"We check edges and handle clippings as quoted."},{title:"Plan the next visit",copy:"We recommend a maintenance interval for the season."}],
-    heroImage: photo.lawnHero, gallery: [photo.lawnDetail, photo.lawnComparison, photo.lawnHero],
-    idealImages: [photo.lawnComparison,photo.lawnHero,photo.lawnDetail,photo.lawnHero,photo.lawnDetail,photo.lawnComparison],
+    heroImage: photo.lawnHero, gallery: [photo.lawnDetail, photo.lawnMower, photo.lawnComparison, photo.lawnHero],
+    idealImages: [photo.lawnComparison,photo.lawnHero,photo.lawnMower,photo.lawnHero,photo.lawnDetail,photo.lawnComparison],
     processImages: [photo.lawnComparison,photo.siteAssessment,photo.projectPlanning,photo.lawnHero,photo.lawnDetail,photo.lawnComparison]
   },
   {
@@ -56,7 +56,7 @@ export const services: Service[] = [
     idealFor: ["Road embankments", "Construction sites", "Steep residential compounds", "Drainage channels", "River and water edges", "Bare soil exposed to heavy rain"],
     benefits: ["Reduces soil loss", "Protects slopes and nearby property", "Slows damaging surface runoff", "Supports vegetation establishment", "Improves the appearance of disturbed areas", "Can combine natural and structural methods"],
     process: [{title:"Inspect",copy:"We identify erosion signs, slope conditions and water paths."},{title:"Measure risk",copy:"We assess severity, soil type and areas needing urgent protection."},{title:"Design",copy:"We select suitable control and vegetation methods."},{title:"Prepare",copy:"The slope and drainage paths are prepared safely."},{title:"Install",copy:"The agreed erosion-control materials are installed."},{title:"Monitor",copy:"We check performance after rainfall and vegetation growth."}],
-    heroImage: photo.hydroSlope, gallery: [photo.erosionRunoff, photo.hydroApplication, photo.roadsideRevegetation],
+    heroImage: photo.hydroSlope, gallery: [photo.erosionRunoff, photo.erosionMatting, photo.roadsideRevegetation],
     idealImages: [photo.erosionMatting, photo.erosionRunoff, photo.erosionRunoff, photo.erosionMatting, photo.erosionRunoff, photo.erosionRunoff],
     processImages: [photo.erosionRunoff, photo.siteAssessment, photo.projectPlanning, photo.soilPreparation, photo.erosionMatting, photo.qualityInspection]
   },

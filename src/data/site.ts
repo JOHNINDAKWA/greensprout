@@ -26,7 +26,7 @@ export const navigation: NavItem[] = [
 export const footerGroups = [
   { title: "What we do", links: ["Hydroseeding", "Lawn Care & Maintenance", "Sod Installation & Landscaping", "Erosion control", "Land rehabilitation", "Site assessment"] },
   { title: "Consulting", links: ["Consultation", "Site assessment", "Bronze package", "Silver package", "Gold package"] },
-  { title: "Explore", links: ["Home", "Industries", "Guides & Advice", "Get a quote", "About GreenSprout", "Investors", "Contact"] },
+  { title: "Explore", links: ["Home", "Industries", "Guides & Advice", "Get a quote", "About GreenSprout", "Meet our founder", "Investors", "Contact"] },
 ];
 
 // Official GreenSprout social profiles (not share-dialog URLs).
