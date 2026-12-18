@@ -35,7 +35,7 @@ export const photo = {
   soilLaboratory: `${field}/soil-laboratory.webp`,
   grassSurvey: `${refined}/field-assessment.webp`,
   waterAssessment: `${field}/water-storage.webp`,
-  aboutHero: `${refined}/about-nairobi-uhuru-park.webp`,
+  aboutHero: `${refined}/about-nairobi-panorama.webp`,
   investorHero: `${refined}/investor-isiolo-marsabit-highway.webp`,
   contactHero: `${refined}/landscape-lawn.webp`,
   hydroEarthworks: `${refined}/hydroseeding-red-soil.webp`,

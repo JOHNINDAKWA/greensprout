@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({ title: "About GreenSprout Hydro
 
 export default function AboutPage() {
   return <><SiteHeader /><main>
-    <section className="inner-hero about-hero-refined"><Image src={photo.aboutHero} alt="Uhuru Park and the Nairobi city skyline in Kenya" fill priority sizes="100vw" /><div className="inner-hero-shade"/><div className="page-shell inner-hero-content"><p className="eyebrow light">About GreenSprout</p><h1>About GreenSprout and our services.</h1><p>GreenSprout helps clients understand their site, choose the right solution and carry out the work properly.</p></div><div className="hero-photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Uhuru_Park_Nairobi_03.jpg" target="_blank" rel="noopener noreferrer">Francis Akuka / Wikimedia Foundation</a> · CC0</div></section>
+    <section className="inner-hero about-hero-refined"><Image src={photo.aboutHero} alt="The Nairobi skyline, Uhuru Park gardens and pond under a blue sky" width={2048} height={1152} priority sizes="100vw" /><div className="inner-hero-shade"/><div className="page-shell inner-hero-content"><p className="eyebrow light">About GreenSprout</p><h1>About GreenSprout and our services.</h1><p>GreenSprout helps clients understand their site, choose the right solution and carry out the work properly.</p></div></section>
 
     <section className="about-intro"><div className="page-shell about-intro-grid"><div><p className="eyebrow">Who we are</p><h2>Site assessments, lawn care and landscaping in Kenya.</h2></div><div><p>Many clients need healthy grass, stable slopes or better-looking grounds, but they may not know which method will work. That is where GreenSprout comes in.</p><p>We inspect the site, explain the options in clear language and provide the level of support the project needs—from one consultation to full project coordination.</p><ButtonLink href="/contact" label="Talk to GreenSprout" /></div></div></section>
 
@@ -21,7 +21,7 @@ export default function AboutPage() {
 
     <section className="about-founder" aria-labelledby="founder-heading">
       <div className="page-shell about-founder-grid">
-        <figure className="about-founder-photo"><Image src={photo.founderField} alt="Illustrative portrait of Maggie Nyambura wearing a white safety helmet and orange high-visibility field jacket" fill sizes="(max-width:760px) 90vw, 43vw" /><figcaption className="founder-field-caption">AI-generated field portrait</figcaption></figure>
+        <figure className="about-founder-photo"><Image src={photo.founderField} alt="Illustrative portrait of Maggie Nyambura wearing a white safety helmet and orange high-visibility field jacket" fill sizes="(max-width:760px) 90vw, 43vw" /></figure>
         <div className="about-founder-copy">
           <p className="eyebrow">Meet our founder</p>
           <h2 id="founder-heading">A vision for a greener Kenya.</h2>

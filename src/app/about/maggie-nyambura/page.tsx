@@ -34,7 +34,7 @@ export default function FounderPage() {
             <p className="founder-lead">Building a greener future through innovation, collaboration and a passion for the land.</p>
             <a className="founder-scroll" href="#her-story">Her story <ArrowUpRight size={18}/></a>
           </div>
-          <figure className="founder-hero-photo"><Image src={photo.founderField} alt="Illustrative portrait of Maggie Nyambura smiling in field safety clothing with machinery in the background" fill priority sizes="(max-width:760px) 100vw, 52vw"/><figcaption className="founder-field-caption">AI-generated field portrait</figcaption></figure>
+          <figure className="founder-hero-photo"><Image src={photo.founderField} alt="Illustrative portrait of Maggie Nyambura smiling in field safety clothing with machinery in the background" fill priority sizes="(max-width:760px) 100vw, 52vw"/></figure>
         </div>
       </section>
       <section id="her-story" className="founder-story">
@@ -53,9 +53,15 @@ export default function FounderPage() {
         </div>
       </section>
       <section className="founder-story founder-women">
-        <div className="page-shell founder-story-grid">
-          <div><p className="eyebrow">Women in enterprise</p><h2>Creating space for new possibilities.</h2></div>
-          <div>{founder.women.map(p=><p key={p}>{p}</p>)}</div>
+        <div className="page-shell founder-women-grid">
+          <div className="founder-women-copy">
+            <p className="eyebrow">Women in enterprise</p>
+            <h2>Creating space for new possibilities.</h2>
+            <div className="founder-women-body">{founder.women.map(p=><p key={p}>{p}</p>)}</div>
+          </div>
+          <figure className="founder-women-photo">
+            <Image src={photo.founderPortrait} alt="Maggie Nyambura smiling in a pink blazer with her arms folded" width={1004} height={1504} sizes="(max-width:760px) 90vw, 36vw" />
+          </figure>
         </div>
       </section>
       <section className="founder-principles">
