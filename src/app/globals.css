@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @theme inline {
   --font-sans: var(--font-manrope), Arial, sans-serif;
@@ -502,7 +502,7 @@ button,a,input { font: inherit; } a { color: inherit; text-decoration: none; } i
 .p12-package-details ul { margin:0 0 1rem; }
 .p12-delivery-list { display:grid; gap:.55rem; margin:0 0 1.5rem; padding:0; list-style:none; }
 .p12-delivery-list li { display:flex; gap:.7rem; align-items:flex-start; font-size:.91rem; }
-.p12-delivery-list li::before { content:"✓"; color:#b9dc91; font-weight:900; }
+.p12-delivery-list li::before { content:"âœ“"; color:#b9dc91; font-weight:900; }
 .p5-delivery-grid>div:first-child .p12-delivery-fee { max-width:39rem; margin:0 0 1.8rem; padding-top:1.2rem; border-top:1px solid rgba(255,255,255,.35); font-size:.88rem; }
 .p12-delivery-fee strong { color:#b9dc91; }
 .p12-rates { padding-block:var(--section-pad); background:#f0f7ec; }
@@ -798,7 +798,7 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 
 /* Keep the entire 16:9 panorama in view, including the park and pond. */
 .about-hero-refined { background:#0d3b1c; min-height:0; overflow:hidden; }
-.about-hero-refined>img { width:100%; height:auto; max-height:calc(100svh - 5.75rem); object-fit:contain; object-position:center; }
+.about-hero-refined>img { width:100%; height:auto; max-height:calc(100svh - 5.75rem); object-fit:cover; object-position:50% 100%; }
 .about-hero-refined .inner-hero-shade { background:linear-gradient(135deg,rgba(5,32,16,.79) 0%,rgba(6,39,19,.52) 28%,rgba(6,39,19,.08) 57%,transparent 76%); pointer-events:none; }
 .about-hero-refined .inner-hero-content { position:absolute; inset:0; justify-content:flex-start; min-height:0; padding-block:clamp(2rem,4.2vw,5rem) 0; }
 .about-hero-refined .inner-hero-content h1 { max-width:20ch; color:#fff; font-size:clamp(2.7rem,5vw,5.8rem); }
@@ -955,3 +955,4 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
   .founder-women-grid { grid-template-columns:minmax(0,1fr); gap:2rem; }
   .founder-women-photo { justify-self:start; width:calc(100% - 12px); max-width:28rem; }
 }
+
