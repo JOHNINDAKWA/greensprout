@@ -4,7 +4,7 @@ import { photo } from "@/data/image-library";
 
 import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import styles from "./hero-slider.module.css";
 
 import { ButtonLink } from "@/components/ui/button-link";
@@ -50,12 +50,11 @@ const serverSnapshot = () => false;
 
 export function HeroSlider() {
   const [active, setActive] = useState(0);
-  const [playingOverride, setPlayingOverride] = useState<boolean | null>(null);
+  const [keyboardFocused, setKeyboardFocused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const reducedMotion = useSyncExternalStore(subscribeMotion, reducedMotionSnapshot, serverSnapshot);
   const hidden = useSyncExternalStore(subscribeVisibility, hiddenSnapshot, serverSnapshot);
-  const playing = playingOverride ?? !reducedMotion;
-  const running = playing && !hovered && !hidden;
+  const running = !reducedMotion && !hovered && !keyboardFocused && !hidden;
 
   function move(direction: -1 | 1) {
     setActive(current => (current + direction + slides.length) % slides.length);
@@ -70,7 +69,10 @@ export function HeroSlider() {
       onPointerLeave={event => { if (event.pointerType === "mouse") setHovered(false); }}
       onFocusCapture={event => {
         // Keyboard users control the carousel deliberately instead of losing their place.
-        if (event.target.matches(":focus-visible")) setPlayingOverride(false);
+        setKeyboardFocused(event.target.matches(":focus-visible"));
+      }}
+      onBlurCapture={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocused(false);
       }}
     >
       <div className="hero-frame">
@@ -87,11 +89,8 @@ export function HeroSlider() {
           </div>
         ))}
         <div className={styles.controls} role="group" aria-label="Slide controls">
-          <button type="button" className={`${styles.arrow} ${styles.previous}`} onClick={() => move(-1)} aria-label="Previous slide" title="Previous slide"><ChevronLeft size={21} strokeWidth={1.8} aria-hidden="true" /></button>
-          <button type="button" className={`${styles.arrow} ${styles.next}`} onClick={() => move(1)} aria-label="Next slide" title="Next slide"><ChevronRight size={21} strokeWidth={1.8} aria-hidden="true" /></button>
-          <button type="button" className={styles.playback} onClick={() => setPlayingOverride(!playing)} aria-label={playing ? "Pause slideshow" : "Play slideshow"} title={playing ? "Pause slideshow" : "Play slideshow"}>
-            {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-          </button>
+          <button type="button" className={`${styles.arrow} ${styles.previous}`} onClick={() => move(-1)} aria-label="Previous slide" title="Previous slide"><ChevronLeft size={16} strokeWidth={1.75} aria-hidden="true" /></button>
+          <button type="button" className={`${styles.arrow} ${styles.next}`} onClick={() => move(1)} aria-label="Next slide" title="Next slide"><ChevronRight size={16} strokeWidth={1.75} aria-hidden="true" /></button>
           <div className={styles.progress} aria-hidden="true">
             {slides.map((slide, index) => (
               <div className={styles.segment} key={slide.label}>

@@ -5,46 +5,59 @@
   z-index: 4;
   pointer-events: none;
 }
-.arrow,
-.playback {
+.arrow {
+  --arrow-disc: 30px;
+  --arrow-icon: 16px;
   position: absolute;
+  top: 50%;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, .42);
-  color: #fff;
-  background: rgba(9, 39, 20, .44);
+  border: 0;
   border-radius: 50%;
+  background: transparent;
+  color: rgba(255, 255, 255, .86);
   cursor: pointer;
   pointer-events: auto;
   touch-action: manipulation;
+  transform: translateY(-50%);
+  transition: color .18s ease;
+}
+.arrow::before {
+  content: "";
+  position: absolute;
+  width: var(--arrow-disc);
+  height: var(--arrow-disc);
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 50%;
+  background: rgba(9, 39, 20, .20);
   transition: background .18s ease, border-color .18s ease;
 }
-.arrow {
-  top: 50%;
-  width: 2.75rem;
-  height: 2.75rem;
-  transform: translateY(-50%);
+.arrow svg {
+  position: relative;
+  width: var(--arrow-icon);
+  height: var(--arrow-icon);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .65));
 }
-.previous { left: .65rem; }
-.next { right: .65rem; }
-.playback {
-  right: .65rem;
-  bottom: .75rem;
-  width: 2.75rem;
-  height: 2.75rem;
+.previous { left: .35rem; }
+.next { right: .35rem; }
+@media (hover: hover) and (pointer: fine) {
+  .arrow:hover { color: #fff; }
+  .arrow:hover::before {
+    background: rgba(9, 39, 20, .60);
+    border-color: rgba(255, 255, 255, .5);
+  }
 }
-.arrow:hover,
-.playback:hover {
-  color: #122d16;
-  border-color: #d5efad;
-  background: #d5efad;
-}
-.arrow:focus-visible,
-.playback:focus-visible {
+.arrow:focus-visible {
   outline: 2px solid #fff;
-  outline-offset: 2px;
+  outline-offset: -2px;
+  color: #fff;
+}
+.arrow:focus-visible::before {
   background: #175329;
+  border-color: #fff;
 }
 .progress {
   position: absolute;
@@ -83,13 +96,22 @@
     width: 100%;
     aspect-ratio: 16 / 9;
   }
-  .previous { left: .5rem; }
-  .next { right: .5rem; }
-  .playback { right: .5rem; bottom: .65rem; }
+  .arrow {
+    --arrow-disc: 24px;
+    --arrow-icon: 14px;
+    color: rgba(255, 255, 255, .78);
+  }
+  .arrow::before {
+    border-color: rgba(255, 255, 255, .12);
+    background: rgba(9, 39, 20, .17);
+  }
+  .arrow:focus-visible { color: #fff; }
+  .previous { left: 0; }
+  .next { right: 0; }
   .progress { height: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .slider :global(.hero-slide),
   .arrow,
-  .playback { transition: none; }
+  .arrow::before { transition: none; }
 }
