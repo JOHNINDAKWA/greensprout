@@ -6,8 +6,8 @@
   pointer-events: none;
 }
 .arrow {
-  --arrow-disc: 30px;
-  --arrow-icon: 16px;
+  --arrow-disc: 34px;
+  --arrow-icon: 20px;
   position: absolute;
   top: 50%;
   width: 44px;
@@ -18,7 +18,7 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: rgba(255, 255, 255, .86);
+  color: #fff;
   cursor: pointer;
   pointer-events: auto;
   touch-action: manipulation;
@@ -30,15 +30,17 @@
   position: absolute;
   width: var(--arrow-disc);
   height: var(--arrow-disc);
-  border: 1px solid rgba(255, 255, 255, .18);
+  border: 1px solid rgba(255, 255, 255, .32);
   border-radius: 50%;
-  background: rgba(9, 39, 20, .20);
+  background: rgba(9, 34, 18, .52);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, .18);
   transition: background .18s ease, border-color .18s ease;
 }
 .arrow svg {
   position: relative;
   width: var(--arrow-icon);
   height: var(--arrow-icon);
+  stroke-width: 2.2;
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .65));
 }
 .previous { left: .35rem; }
@@ -46,7 +48,7 @@
 @media (hover: hover) and (pointer: fine) {
   .arrow:hover { color: #fff; }
   .arrow:hover::before {
-    background: rgba(9, 39, 20, .60);
+    background: rgba(9, 34, 18, .74);
     border-color: rgba(255, 255, 255, .5);
   }
 }
@@ -97,13 +99,13 @@
     aspect-ratio: 16 / 9;
   }
   .arrow {
-    --arrow-disc: 24px;
-    --arrow-icon: 14px;
-    color: rgba(255, 255, 255, .78);
+    --arrow-disc: 32px;
+    --arrow-icon: 19px;
+    color: #fff;
   }
   .arrow::before {
-    border-color: rgba(255, 255, 255, .12);
-    background: rgba(9, 39, 20, .17);
+    border-color: rgba(255, 255, 255, .3);
+    background: rgba(9, 34, 18, .52);
   }
   .arrow:focus-visible { color: #fff; }
   .previous { left: 0; }
