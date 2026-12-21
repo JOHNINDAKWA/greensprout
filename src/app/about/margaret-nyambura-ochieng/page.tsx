@@ -11,12 +11,21 @@ import { founder } from "@/data/founder";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { breadcrumbs, businessId } from "@/lib/structured-data";
 
-export const metadata: Metadata = pageMetadata({
+const founderShareImage = "/images/founder/margaret-nyambura-ochieng-field-share.jpg";
+const founderPageMetadata = pageMetadata({
   title: "Margaret Nyambura Ochieng' | Founder of GreenSprout Hydroseeding",
   description: "Meet Margaret Nyambura Ochieng', the founder of GreenSprout Hydroseeding Ltd, and discover her vision for hydroseeding, land restoration and sustainable landscapes in Kenya.",
   path: founder.path,
-  image: photo.founderPortrait,
+  image: founderShareImage,
 });
+
+export const metadata: Metadata = {
+  ...founderPageMetadata,
+  openGraph: {
+    ...founderPageMetadata.openGraph,
+    images: [{ url: absoluteUrl(founderShareImage), width: 1200, height: 630, type: "image/jpeg", alt: "Illustrative field portrait of Margaret Nyambura Ochieng’ in a safety helmet and high-visibility jacket" }],
+  },
+};
 
 export default function FounderPage() {
   return <>

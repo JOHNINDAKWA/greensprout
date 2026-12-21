@@ -1,0 +1,95 @@
+/* The progress strips and controls belong to the photo area, not the text. */
+.controls {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.arrow,
+.playback {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .42);
+  color: #fff;
+  background: rgba(9, 39, 20, .44);
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: background .18s ease, border-color .18s ease;
+}
+.arrow {
+  top: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  transform: translateY(-50%);
+}
+.previous { left: .65rem; }
+.next { right: .65rem; }
+.playback {
+  right: .65rem;
+  bottom: .75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.arrow:hover,
+.playback:hover {
+  color: #122d16;
+  border-color: #d5efad;
+  background: #d5efad;
+}
+.arrow:focus-visible,
+.playback:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  background: #175329;
+}
+.progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  background: rgba(11, 40, 20, .42);
+}
+.segment {
+  background: rgba(255, 255, 255, .25);
+  overflow: hidden;
+}
+.complete,
+.filling {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #c5eb86;
+  transform-origin: left center;
+}
+.complete { opacity: .75; }
+.filling { animation: fillSlide 7s linear both; }
+@keyframes fillSlide {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (max-width: 900px) {
+  /* Matches the existing mobile hero photographs' 16:9 ratio. */
+  .controls {
+    top: 0;
+    bottom: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+  .previous { left: .5rem; }
+  .next { right: .5rem; }
+  .playback { right: .5rem; bottom: .65rem; }
+  .progress { height: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slider :global(.hero-slide),
+  .arrow,
+  .playback { transition: none; }
+}

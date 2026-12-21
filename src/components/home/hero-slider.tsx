@@ -3,7 +3,9 @@
 import { photo } from "@/data/image-library";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import styles from "./hero-slider.module.css";
 
 import { ButtonLink } from "@/components/ui/button-link";
 
@@ -31,19 +33,49 @@ const slides = [
   },
 ];
 
+const motionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeMotion(callback: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+const reducedMotionSnapshot = () => window.matchMedia(motionQuery).matches;
+const subscribeVisibility = (callback: () => void) => {
+  document.addEventListener("visibilitychange", callback);
+  return () => document.removeEventListener("visibilitychange", callback);
+};
+const hiddenSnapshot = () => document.hidden;
+const serverSnapshot = () => false;
+
 export function HeroSlider() {
   const [active, setActive] = useState(0);
+  const [playingOverride, setPlayingOverride] = useState<boolean | null>(null);
+  const [hovered, setHovered] = useState(false);
+  const reducedMotion = useSyncExternalStore(subscribeMotion, reducedMotionSnapshot, serverSnapshot);
+  const hidden = useSyncExternalStore(subscribeVisibility, hiddenSnapshot, serverSnapshot);
+  const playing = playingOverride ?? !reducedMotion;
+  const running = playing && !hovered && !hidden;
 
-  useEffect(() => {
-    const timer = window.setInterval(() => setActive((current) => (current + 1) % slides.length), 7000);
-    return () => window.clearInterval(timer);
-  }, []);
+  function move(direction: -1 | 1) {
+    setActive(current => (current + direction + slides.length) % slides.length);
+  }
 
   return (
-    <section className="hero-section" aria-label="GreenSprout services">
+    <section
+      className={`hero-section ${styles.slider}`}
+      aria-label="GreenSprout services"
+      aria-roledescription="carousel"
+      onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(true); }}
+      onPointerLeave={event => { if (event.pointerType === "mouse") setHovered(false); }}
+      onFocusCapture={event => {
+        // Keyboard users control the carousel deliberately instead of losing their place.
+        if (event.target.matches(":focus-visible")) setPlayingOverride(false);
+      }}
+    >
       <div className="hero-frame">
         {slides.map((slide, index) => (
-          <div className={`hero-slide ${index === active ? "active" : ""}`} key={slide.label} aria-hidden={index !== active}>
+          <div className={`hero-slide ${index === active ? "active" : ""}`} key={slide.label} aria-hidden={index !== active} aria-roledescription="slide" aria-label={slide.label} inert={index !== active}>
             <Image src={slide.image} alt={slide.alt} fill priority={index === 0} sizes="100vw" />
             <div className="hero-shade" />
             <div className="hero-content">
@@ -54,8 +86,27 @@ export function HeroSlider() {
             </div>
           </div>
         ))}
-        <div className="hero-controls" aria-label="Choose a slide">
-          {slides.map((slide, index) => <button key={slide.label} className={index === active ? "active" : ""} onClick={() => setActive(index)} aria-label={`Show slide ${index + 1}`}><span>{String(index + 1).padStart(2, "0")}</span></button>)}
+        <div className={styles.controls} role="group" aria-label="Slide controls">
+          <button type="button" className={`${styles.arrow} ${styles.previous}`} onClick={() => move(-1)} aria-label="Previous slide" title="Previous slide"><ChevronLeft size={21} strokeWidth={1.8} aria-hidden="true" /></button>
+          <button type="button" className={`${styles.arrow} ${styles.next}`} onClick={() => move(1)} aria-label="Next slide" title="Next slide"><ChevronRight size={21} strokeWidth={1.8} aria-hidden="true" /></button>
+          <button type="button" className={styles.playback} onClick={() => setPlayingOverride(!playing)} aria-label={playing ? "Pause slideshow" : "Play slideshow"} title={playing ? "Pause slideshow" : "Play slideshow"}>
+            {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+          </button>
+          <div className={styles.progress} aria-hidden="true">
+            {slides.map((slide, index) => (
+              <div className={styles.segment} key={slide.label}>
+                {index < active && <span className={styles.complete} />}
+                {index === active && (
+                  <span
+                    key={`progress-${active}`}
+                    className={styles.filling}
+                    style={{ animationPlayState: running ? "running" : "paused" }}
+                    onAnimationEnd={() => move(1)}
+                  />
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
