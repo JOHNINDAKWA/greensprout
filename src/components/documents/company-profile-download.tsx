@@ -43,7 +43,7 @@ export function CompanyProfileDownload({ standalone = false }: Props) {
                 alt="Cover of the GreenSprout Hydroseeding Ltd company profile"
                 width={990}
                 height={1400}
-                sizes="(max-width: 700px) 75vw, 340px"
+                sizes="(max-width: 760px) 225px, (max-width: 1100px) 40vw, 390px"
                 className={styles.cover}
               />
             </a>

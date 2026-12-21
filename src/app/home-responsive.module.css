@@ -1,0 +1,7 @@
+/* The seven-card project journey is duplicated by consulting and service pages.
+   Keep it on desktop; remove the entire visual block from the phone layout. */
+@media (max-width: 760px) {
+  .desktopProcess {
+    display: none;
+  }
+}

@@ -9,7 +9,9 @@
   grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
   align-items: stretch;
   overflow: hidden;
-  background: #10391e;
+  /* Use a light backing for the full panel to avoid a dark subpixel edge. */
+  background: #dceac9;
+  border: 0;
   color: #fff;
   box-shadow: 0 16px 45px rgba(16, 57, 30, .09);
   border-radius: 3px;
@@ -21,6 +23,7 @@
   justify-content: center;
   min-width: 0;
   padding: clamp(2rem, 5.5vw, 5.5rem);
+  background: #10391e;
 }
 .eyebrow {
   display: flex;
@@ -107,12 +110,14 @@
   min-width: 0;
   display: grid;
   place-items: center;
-  padding: clamp(2.4rem, 4vw, 4.5rem);
+  width: 100%;
+  border: 0;
+  padding: clamp(1rem, 2vw, 2rem);
   background: radial-gradient(ellipse at 75% 25%, #f1f8df 0%, #dceac9 42%, #bed6a8 100%);
 }
 .coverLink {
   display: block;
-  width: min(100%, 320px);
+  width: min(100%, 390px);
   box-shadow: 10px 19px 43px rgba(20, 47, 21, .27);
   transition: transform .2s ease, box-shadow .2s ease;
 }
@@ -141,7 +146,7 @@
 @media (max-width: 760px) {
   .section { padding-block: 2rem; }
   .panel { grid-template-columns: minmax(0, 1fr); }
-  .coverArea { order: -1; padding: 2rem; }
+  .coverArea { order: -1; padding: 1.25rem; }
   .coverLink { width: min(100%, 225px); }
   .copy { padding: 2rem 1.35rem 2.35rem; }
   .heading { font-size: clamp(2.15rem, 8vw, 3rem); }

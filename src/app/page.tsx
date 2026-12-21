@@ -1,3 +1,4 @@
+import styles from "./home-responsive.module.css";
 import { CompanyProfileDownload } from "@/components/documents/company-profile-download";
 import { pageMetadata, HOME_TITLE, SITE_DESCRIPTION } from "@/lib/seo";
 import { photo } from "@/data/image-library";
@@ -46,7 +47,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="process" className="process-section"><div className="page-shell">
+      <section id="process" className={`process-section ${styles.desktopProcess}`}><div className="page-shell">
         <div className="center-heading"><p className="eyebrow">How it works</p><h2>How GreenSprout handles a project.</h2><p>You can use only the service you need, or ask us to support the whole project.</p></div>
         <div className="process-cards">{process.map((step,index) => <article key={step.title}><div><Image src={step.image} alt="" fill sizes="(max-width:760px) 100vw, 24vw" /><span className="home-process-number">{String(index+1).padStart(2,"0")}</span></div><h3>{step.title}</h3><p>{step.copy}</p></article>)}</div>
         <div className="process-action"><ButtonLink href="/quote" label="Request a project quotation" /></div>
