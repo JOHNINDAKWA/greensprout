@@ -1,3 +1,4 @@
+import { CompanyProfileDownload } from "@/components/documents/company-profile-download";
 import { pageMetadata } from "@/lib/seo";
 import { photo } from "@/data/image-library";
 import { founder } from "@/data/founder";
@@ -9,7 +10,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ButtonLink } from "@/components/ui/button-link";
 
-export const metadata: Metadata = pageMetadata({ title: "About GreenSprout Hydroseeding Kenya", description: "Meet GreenSprout Hydroseeding Ltd and founder Maggie Nyambura. Discover our approach to hydroseeding, land restoration, soil protection and site-based planning in Kenya.", path: "/about" });
+export const metadata: Metadata = pageMetadata({ title: "About GreenSprout Hydroseeding Kenya", description: "Meet GreenSprout Hydroseeding Ltd and founder Margaret Nyambura Ochieng'. Discover our approach to hydroseeding, land restoration, soil protection and site-based planning in Kenya.", path: "/about" });
 
 export default function AboutPage() {
   return <><SiteHeader /><main>
@@ -21,14 +22,14 @@ export default function AboutPage() {
 
     <section className="about-founder" aria-labelledby="founder-heading">
       <div className="page-shell about-founder-grid">
-        <figure className="about-founder-photo"><Image src={photo.founderField} alt="Illustrative portrait of Maggie Nyambura wearing a white safety helmet and orange high-visibility field jacket" fill sizes="(max-width:760px) 90vw, 43vw" /></figure>
+        <figure className="about-founder-photo"><Image src={photo.founderField} alt="Illustrative portrait of Margaret Nyambura Ochieng' wearing a white safety helmet and orange high-visibility field jacket" fill sizes="(max-width:760px) 90vw, 43vw" /></figure>
         <div className="about-founder-copy">
           <p className="eyebrow">Meet our founder</p>
           <h2 id="founder-heading">A vision for a greener Kenya.</h2>
           <p className="founder-name">{founder.name}<span>{founder.role}</span></p>
           <p>{founder.intro}</p>
           <p>{founder.aboutSummary}</p>
-          <ButtonLink href={founder.path} label="Discover Maggie’s story" variant="forest" />
+          <ButtonLink href={founder.path} label="Discover Margaret’s story" variant="forest" />
         </div>
       </div>
     </section>
@@ -42,6 +43,7 @@ export default function AboutPage() {
 
     <section className="about-services"><div className="page-shell about-services-grid"><div><p className="eyebrow light">Our services</p><h2>Our landscaping and specialist services.</h2><p>Explore hydroseeding, lawn maintenance, sod installation, specialist land services and practical consulting.</p><ButtonLink href="/services" label="See all services" variant="light" /></div><div>{["Hydroseeding","Lawn Care & Maintenance","Sod Installation & Landscaping","Site assessments and project planning","Supervision, quality checks and handover","Erosion control and land rehabilitation"].map(item=><p key={item}><span>✓</span>{item}</p>)}</div></div></section>
 
+    <CompanyProfileDownload />
     <section className="about-cta"><div className="page-shell"><h2>Request a site consultation.</h2><p>Tell us what the site looks like and the result you want. We will help you choose the right first step.</p><ButtonLink href="/contact" label="Contact GreenSprout" /></div></section>
   </main><SiteFooter /></>;
 }

@@ -1,3 +1,4 @@
+import { founder } from "@/data/founder";
 import { absoluteUrl, BUSINESS_NAME, SITE_NAME, SITE_DESCRIPTION } from "@/lib/seo";
 import { services } from "@/data/services";
 import { socialProfiles } from "@/data/site";
@@ -10,7 +11,7 @@ export const siteGraph = {
       url: absoluteUrl("/"), logo: absoluteUrl("/brand/greensprout-logo.png"), description: SITE_DESCRIPTION,
       telephone: "+254700355113", email: "greensprouthydroseedingltd@gmail.com", areaServed: country,
       sameAs: Object.values(socialProfiles),
-      founder: { "@id": absoluteUrl("/about/maggie-nyambura#person") },
+      founder: { "@id": absoluteUrl(founder.path + "#person") },
       hasOfferCatalog: { "@type": "OfferCatalog", name: "Land and landscape services", itemListElement: services.map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", "@id": absoluteUrl(`/services/${s.slug}#service`), name: s.name, url: absoluteUrl(`/services/${s.slug}`) } })) } },
     { "@type": "WebSite", "@id": absoluteUrl("/#website"), url: absoluteUrl("/"), name: SITE_NAME, alternateName: BUSINESS_NAME, publisher: { "@id": businessId }, inLanguage: "en-KE" },
   ],

@@ -1,3 +1,4 @@
+import { CompanyProfileDownload } from "@/components/documents/company-profile-download";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -54,6 +55,7 @@ export default function ContactPage() {
       </div>
     </section>
 
+    <CompanyProfileDownload />
     <section className="contact-expect"><div className="page-shell"><div className="center-heading"><p className="eyebrow">What happens next?</p><h2>A clear first response—not a complicated sales process.</h2></div><div className="expect-steps"><article><span>1</span><h3>We review your enquiry</h3><p>We look at the location, site condition and result you need.</p></article><article><span>2</span><h3>We recommend a first step</h3><p>This may be a call, an on-site consultation or a technical site assessment.</p></article><article><span>3</span><h3>You receive a clear scope</h3><p>We explain what is included, the cost and anything paid separately.</p></article></div></div></section>
   </main><SiteFooter /></>;
 }

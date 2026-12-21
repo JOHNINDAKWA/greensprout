@@ -1,3 +1,5 @@
+import { companyProfile } from "@/data/company-profile";
+import { founder } from "@/data/founder";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -11,7 +13,7 @@ export function SiteFooter() {
     if (label === "Home") return "/";
     if (label === "Get a quote") return "/quote";
     if (label === "About GreenSprout") return "/about";
-    if (label === "Meet our founder") return "/about/maggie-nyambura";
+    if (label === "Meet our founder") return founder.path;
     if (label === "Investors") return "/investors";
     if (label === "Contact") return "/contact";
     if (["Bronze package", "Silver package", "Gold package"].includes(label)) return `/consulting#${label.split(" ")[0].toLowerCase()}`;
@@ -39,7 +41,7 @@ export function SiteFooter() {
           {footerGroups.map((group) => (
             <div key={group.title}>
               <h2>{group.title}</h2>
-              {group.links.map((link) => <Link href={footerHref(link)} key={link}>{link}</Link>)}
+              {group.links.map((link) => link === "Company profile (PDF)" ? <a key={link} href={companyProfile.pdfPath} download={companyProfile.filename}>{link}</a> : <Link href={footerHref(link)} key={link}>{link}</Link>)}
             </div>
           ))}
         </div>
