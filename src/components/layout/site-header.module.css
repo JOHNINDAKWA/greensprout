@@ -1,0 +1,61 @@
+/* Give the primary lead-generation action a readable label and the same
+   lime-to-green treatment as the desktop quote tile. */
+.mobileQuote {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: .27rem;
+  padding: .3rem .15rem;
+  background: linear-gradient(155deg, #ddf69b 0%, #b3e361 44%, #7fc43c 100%);
+  color: #10371b;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+  text-align: center;
+  touch-action: manipulation;
+  transition: filter .18s ease;
+}
+.mobileQuote svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  flex-shrink: 0;
+}
+.mobileQuote strong {
+  font-size: clamp(.63rem, 2.5vw, .72rem);
+  font-weight: 850;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.mobileQuote:focus-visible {
+  outline: 2px solid #10371b;
+  outline-offset: -4px;
+}
+.mobileQuote:active {
+  filter: brightness(.94);
+}
+
+@media (max-width: 900px) {
+  /* Keep a generous home/logo area and at least 44px for the other actions,
+     while allocating extra width to the labelled quotation action. */
+  .mobileHeader:global(.mobile-header) {
+    grid-template-columns:
+      minmax(0, 1fr)
+      clamp(4.5rem, 21vw, 6rem)
+      repeat(3, clamp(2.85rem, 14.4vw, 4.5rem));
+  }
+  .mobileHeader :global(.mobile-brand) {
+    min-width: 0;
+  }
+  .mobileHeader :global(.mobile-brand) img {
+    max-width: 100%;
+    object-fit: contain;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .mobileQuote:hover {
+    filter: brightness(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobileQuote { transition: none; }
+}

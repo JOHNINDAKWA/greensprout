@@ -5,12 +5,13 @@ import { photo } from "@/data/image-library";
 import * as Dialog from "@radix-ui/react-dialog";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, FilePenLine, Leaf, Menu, X } from "lucide-react";
+import { ChevronDown, FilePenLine, Menu, X } from "lucide-react";
 import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { useEffect, useState } from "react";
 
 import { navigation } from "@/data/site";
 import { SocialLinks } from "@/components/ui/social-links";
+import styles from "./site-header.module.css";
 
 export function SiteHeader() {
   const [activeDesktop, setActiveDesktop] = useState<string | null>(null);
@@ -110,11 +111,14 @@ export function SiteHeader() {
         ) : null)}
       </div>
 
-      <div className="mobile-header">
+      <div className={`mobile-header ${styles.mobileHeader}`}>
         <Link href="/" className="mobile-brand" aria-label="GreenSprout home">
           <Image src="/brand/greensprout-logo.png" alt="GreenSprout Hydroseeding" width={116} height={106} priority />
         </Link>
-        <div className="mobile-mark" aria-hidden="true"><Leaf /></div>
+        <Link href="/quote" className={styles.mobileQuote} aria-label="Get a quote">
+          <FilePenLine size={28} strokeWidth={1.85} aria-hidden="true" />
+          <strong>Get a quote</strong>
+        </Link>
         <Link href="https://wa.me/254700355113" className="mobile-action mobile-message" aria-label="Chat with GreenSprout on WhatsApp"><span className="whatsapp-mark"><FaWhatsapp aria-hidden="true" /></span></Link>
         <a href="tel:+254700355113" className="mobile-action mobile-phone" aria-label="Call GreenSprout at +254 700 355 113"><FaPhoneAlt aria-hidden="true" /></a>
         <Dialog.Root>
