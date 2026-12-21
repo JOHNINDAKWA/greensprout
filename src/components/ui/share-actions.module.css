@@ -1,0 +1,74 @@
+.panel {
+  width: min(100%, 24rem);
+  padding: .9rem;
+  background: #f2f7ec;
+  color: #193d23;
+  border: 1px solid #d1e1c6;
+  border-radius: 3px;
+  box-shadow: 0 8px 24px rgba(13, 59, 28, .09);
+}
+.panelHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  font-size: .91rem;
+}
+.close {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  padding: .35rem;
+  color: #175329;
+  cursor: pointer;
+}
+.panel .instructions {
+  color: #284d2c;
+  font-size: .8rem;
+  line-height: 1.5;
+  margin: .4rem 0 .8rem;
+}
+.caption {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+  padding: .7rem;
+  background: #fff;
+  color: #193d23;
+  border: 1px solid #bdcfb6;
+  border-radius: 2px;
+  font: inherit;
+  font-size: .76rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.panelActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .7rem;
+}
+.copy, .linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 2.6rem;
+  padding: .5rem .7rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: .76rem;
+  font-weight: 750;
+  text-decoration: none;
+  border: 1px solid #175329;
+  border-radius: 2px;
+}
+.copy { color: #10391e; background: #d6ecba; }
+.linkedin { color: #fff; background: #175329; }
+.copy:hover, .linkedin:hover { color: #10391e; background: #b9dc91; }
+.close:focus-visible, .copy:focus-visible, .linkedin:focus-visible, .caption:focus-visible {
+  outline: 2px solid #175329;
+  outline-offset: 2px;
+}
