@@ -5,3 +5,27 @@
     display: none;
   }
 }
+
+/* Keep the desktop capability grid; on phones a native swipe rail replaces
+   the four stacked cards. The next card peeks in to indicate more content. */
+@media (max-width: 760px) {
+  .capabilitiesRail:global(.capability-cards) {
+    display: flex;
+    gap: .85rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #8db96c #e5eddf;
+    padding-bottom: .8rem;
+  }
+  .capabilitiesRail > article {
+    flex: 0 0 88%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .capabilitiesRail :global(.capability-image) {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}

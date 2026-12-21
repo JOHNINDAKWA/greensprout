@@ -1,0 +1,33 @@
+.carousel {
+  min-width: 0;
+  position: relative;
+}
+.mobileControls {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .desktopControls:global(.carousel-buttons) {
+    display: none;
+  }
+  .rail:global(.solution-rail) {
+    touch-action: pan-y pinch-zoom;
+  }
+  .card:global(.solution-card) {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+  .card :global(.solution-image) {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .card:hover :global(.solution-image) img {
+    transform: none;
+  }
+  .mobileControls {
+    display: block;
+  }
+  .progress {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
