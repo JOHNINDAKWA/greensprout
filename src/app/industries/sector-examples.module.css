@@ -1,0 +1,54 @@
+.photo{position:relative;overflow:hidden;background:#e3efdf;min-height:100px}
+.photo img{object-fit:cover}
+.heading{display:flex;gap:35px;justify-content:space-between;align-items:end;margin-bottom:28px}
+.heading h2{max-width:730px}
+.heading p{max-width:370px}
+.property,.public{padding:65px 0;background:#f0f8e9;scroll-margin-top:110px}
+.propertyGrid{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:24px;align-items:stretch}
+.propertyFeature{position:relative;min-height:470px;grid-row:span 2;background:#00451a;color:white;display:flex;flex-direction:column}
+.propertyFeature>.photo{flex:1;min-height:290px}
+.propertyFeature>div:last-child{padding:25px}
+.propertyFeature h3{color:white!important;font-size:27px!important}
+.propertyFeature p{font-size:15px}
+.propertyCard{min-width:0}
+.propertyCard>.photo{aspect-ratio:1.8}
+.propertyCard h3{margin-top:12px;font-size:21px}
+.propertyCard p{font-size:15px;margin-top:6px!important}
+.eventPhoto img{object-fit:contain;background:#e2eadf}
+.infrastructure{background:#fff;padding:65px 0;scroll-margin-top:110px}
+.infraLead{display:grid;grid-template-columns:1fr .75fr;align-items:end;gap:45px;margin-bottom:26px}
+.infraStrip{display:grid;grid-template-columns:1.15fr .85fr;gap:6px;background:#fff}
+.infraStrip article{position:relative;min-height:350px;display:flex;flex-direction:column;justify-content:end;isolation:isolate;color:white}
+.infraStrip .photo{position:absolute;inset:0;z-index:-2}
+.infraStrip article::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#092f1bdc);z-index:-1}
+.infraStrip article>div:last-child{padding:26px}
+.infraStrip h3{font-size:25px!important;color:#fff!important}
+.infraStrip p{font-size:15px}
+.infraList{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:28px}
+.infraList article{display:grid;grid-template-columns:40% 1fr;gap:18px;align-items:center}
+.infraList .photo{height:160px}
+.infraList h3{font-size:21px}
+.infraList p{font-size:15px}
+.publicGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px}
+.publicPark{background:white;display:flex;flex-direction:column}
+.publicPark>.photo{min-height:340px;flex:1}
+.publicPark>div:last-child{padding:23px}
+.publicList{display:grid;gap:16px}
+.publicList article{display:grid;grid-template-columns:39% 1fr;gap:18px;background:white;align-items:center;min-height:145px}
+.publicList .photo{height:100%;min-height:145px}
+.publicList article>div:last-child{padding:15px 15px 15px 0}
+.publicList h3{font-size:21px}
+.publicList p{font-size:14px;margin-top:6px!important}
+.conservation{padding:65px 0;background:linear-gradient(145deg,#00451a,#003918);color:white;scroll-margin-top:110px}
+.conservation h2,.conservation h3{color:white!important}
+.conservationIntro{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:center;margin-bottom:35px}
+.conservationIntro .photo{height:310px}
+.conservationRows{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.conservationRows article{display:flex;flex-direction:column;gap:16px;padding:20px;background:#ffffff12}
+.conservationRows article:first-child{justify-content:center;background:#006500}
+.conservationRows article h3{font-size:21px}
+.conservationRows article p{font-size:14px;line-height:1.6}
+.conservationRows .photo{aspect-ratio:1.65;margin-top:auto}
+@media(max-width:1050px){.propertyGrid{gap:18px;grid-template-columns:1fr 1fr}.propertyFeature{grid-row:auto;grid-column:span 2;min-height:0;display:grid;grid-template-columns:1.25fr .75fr}.propertyFeature>.photo{height:300px}.propertyFeature>div:last-child{align-self:center}.conservationRows{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){.property,.public,.infrastructure,.conservation{padding:43px 0}.heading,.infraLead,.conservationIntro{display:grid;grid-template-columns:1fr;gap:14px}.propertyFeature{grid-template-columns:1fr;grid-column:span 2}.propertyFeature>.photo{height:250px;min-height:0}.propertyFeature>div:last-child{padding:20px}.infraStrip,.infraList,.publicGrid{grid-template-columns:1fr}.infraStrip article{min-height:285px}.infraList article{grid-template-columns:40% 1fr}.publicPark>.photo{min-height:250px}.conservationIntro .photo{height:240px}.publicList .photo{min-height:140px}}
+@media(max-width:480px){.propertyGrid,.conservationRows{grid-template-columns:1fr}.propertyFeature{grid-column:auto}.heading{margin-bottom:22px}.infraList article,.publicList article{grid-template-columns:1fr}.infraList .photo,.publicList .photo{height:180px}.publicList article>div:last-child{padding:0 16px 18px}.propertyFeature>.photo{height:220px}.conservationRows article{padding:18px}.conservationRows .photo{aspect-ratio:1.9}}

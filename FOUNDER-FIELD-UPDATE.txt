@@ -1,7 +1,0 @@
-GreenSprout — founder and Nairobi panorama refinement
-
-Apply this follow-up patch after the prior founder/contact field portrait patch. It updates only the About page, founder page, image library, stylesheet, and the supplied panorama/portrait assets. No contact, home, investment or other page source is changed.
-
-Extract into the GreenSprout project root (containing package.json), merge the src/public folders and overwrite matching files. If you made independent edits to the files, merge rather than overwriting them.
-
-Run npm run dev to review /about and /about/maggie-nyambura at desktop and mobile sizes. Run npm run build before deploying.

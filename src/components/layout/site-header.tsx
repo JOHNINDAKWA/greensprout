@@ -1,152 +1,144 @@
 "use client";
 
-import { photo } from "@/data/image-library";
-
 import * as Dialog from "@radix-ui/react-dialog";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, FilePenLine, Menu, X } from "lucide-react";
-import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
-import { useEffect, useState } from "react";
-
+import { usePathname } from "next/navigation";
+import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import { useEffect, useRef, useState } from "react";
 import { navigation } from "@/data/site";
-import { SocialLinks } from "@/components/ui/social-links";
-import styles from "./site-header.module.css";
+import { founder } from "@/data/founder";
+import { companyProfile } from "@/data/company-profile";
+import { photo } from "@/data/image-library";
+import styles from "./site-chrome.module.css";
+
+type MenuEntry = { label: string; href: string; intro?: string; image?: string; children?: { label: string; href: string }[] };
+const serviceLinks = navigation.find(item => item.label === "Solutions")?.children ?? [];
+const industryLinks = navigation.find(item => item.label === "Industries")?.children ?? [];
+
+const menus: MenuEntry[] = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services", intro: "From healthy lawns to specialist land restoration.", image: photo.hydroHero, children: [
+    ...serviceLinks.map(child => ({ label: child.title, href: child.href })),
+  ] },
+  { label: "Industries", href: "/industries", intro: "Landscapes for homes, businesses and infrastructure.", image: photo.landscapeEstate, children: [
+    ...industryLinks.map(child => ({ label: child.title, href: child.href })),
+  ] },
+  { label: "Consulting", href: "/consulting", intro: "Independent advice, site planning and technical support.", image: photo.soilSample, children: [
+    { label: "Ways to get started", href: "/consulting#ways-to-start" },
+    { label: "Individual consulting services", href: "/consulting#individual-services" },
+    { label: "Technical planning & coordination", href: "/consulting#coordination" },
+    { label: "Request a site assessment", href: "/quote?service=site-assessment" },
+  ] },
+  { label: "About us", href: "/about", intro: "Get to know GreenSprout, our people and our approach.", image: photo.founderPortrait, children: [
+    { label: "Our founder", href: founder.path },
+    { label: "Company profile", href: companyProfile.path },
+    { label: "Investors", href: "/investors" },
+  ] },
+  { label: "Guides", href: "/guides" },
+  { label: "Contact", href: "/contact" },
+];
+
+function isCurrent(pathname: string, menu: MenuEntry) {
+  if (menu.href === "/") return pathname === "/";
+  return pathname === menu.href || pathname.startsWith(menu.href + "/") ||
+    !!menu.children?.some(child => pathname === child.href || pathname.startsWith(child.href + "/"));
+}
 
 export function SiteHeader() {
-  const [activeDesktop, setActiveDesktop] = useState<string | null>(null);
-  const [openMobile, setOpenMobile] = useState<string | null>(null);
-  const [scrollState, setScrollState] = useState<"top" | "hidden" | "visible">("top");
+  const [openDesktop, setOpenDesktop] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileGroup, setMobileGroup] = useState<string | null>(null);
+  const pathname = usePathname();
+  const nav = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    let lastPosition = window.scrollY;
-    let frame = 0;
-
-    const updateHeader = () => {
-      frame = 0;
-      const position = Math.max(0, window.scrollY);
-
-      if (position <= 8) {
-        lastPosition = position;
-        setScrollState("top");
-        return;
-      }
-
-      const movement = position - lastPosition;
-      if (Math.abs(movement) < 6) return;
-      lastPosition = position;
-
-      if (movement > 0) {
-        setScrollState("hidden");
-        setActiveDesktop(null);
-        return;
-      }
-
-      const firstSection = document.querySelector("main > :first-child");
-      const headerHeight = window.innerWidth <= 900 ? 72 : 92;
-      // Some pages open with a long form instead of a hero. One viewport is enough there.
-      const pastOpeningSection = firstSection && (
-        firstSection.getBoundingClientRect().bottom <= headerHeight || position >= window.innerHeight
-      );
-      setScrollState(pastOpeningSection ? "visible" : "hidden");
-    };
-
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(updateHeader);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    if (lastPosition > 8) frame = window.requestAnimationFrame(() => {
-      frame = 0;
-      if (window.scrollY > 8) setScrollState("hidden");
-    });
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
+    function closeOutside(event: PointerEvent) {
+      if (!nav.current?.contains(event.target as Node)) setOpenDesktop(null);
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
   }, []);
 
-  return (
-    <header id="top" className="site-header" data-scroll-state={scrollState} onFocusCapture={() => setScrollState("visible")}>
-      <div className="desktop-header" onMouseLeave={() => setActiveDesktop(null)}>
-        <Link href="/" className="brand-panel" aria-label="GreenSprout home">
-          <Image src="/brand/greensprout-logo.png" alt="GreenSprout Hydroseeding" width={180} height={166} priority />
-        </Link>
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          {navigation.map((item) => (
-            <div key={item.label} className="nav-item">
-              <Link
-                href={item.href}
-                className="nav-link"
-                onMouseEnter={() => setActiveDesktop(item.children ? item.label : null)}
-                onFocus={() => setActiveDesktop(item.children ? item.label : null)}
-              >
-                {item.label}{item.children && <ChevronDown aria-hidden="true" />}
-              </Link>
-            </div>
-          ))}
-        </nav>
-        <div className="desktop-actions">
-          <Link href="/quote" className="identity-tower">
-            <FilePenLine aria-hidden="true" /><strong>Start a quote</strong>
-          </Link>
-          <Link href="https://wa.me/254700355113" className="header-action header-message" aria-label="Chat with GreenSprout on WhatsApp"><span className="whatsapp-mark"><FaWhatsapp aria-hidden="true" /></span></Link>
-          <a href="tel:+254700355113" className="header-action header-phone" aria-label="Call GreenSprout at +254 700 355 113"><FaPhoneAlt aria-hidden="true" /></a>
-        </div>
-        {navigation.map((item) => item.children && activeDesktop === item.label ? (
-          <div key={item.label} className="mega-menu" onMouseEnter={() => setActiveDesktop(item.label)}>
-            <div className="mega-intro">
-              <Image src={item.label === "Industries" ? photo.publicGrounds : photo.lawnDetail} alt="Landscape services" fill sizes="34vw" />
-              <div><p className="eyebrow">Explore {item.label}</p><h2>Practical help for better land and healthier landscapes.</h2><Link className="mega-main-button" href={item.label === "Solutions" ? "/services" : "/industries"}>See all {item.label.toLowerCase()} <span>→</span></Link></div>
-            </div>
-            <div className="mega-links">
-              {item.children.map((child, index) => (
-                <Link href={child.href} key={child.title} className="mega-link">
-                  <span className="mega-number">0{index + 1}</span><strong>{child.title}</strong><p>{child.description}</p><span className="mega-cta">Explore {child.title} <span>→</span></span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        ) : null)}
-      </div>
+  function closeMenu() {
+    setOpenDesktop(null);
+    setMobileOpen(false);
+    setMobileGroup(null);
+  }
 
-      <div className={`mobile-header ${styles.mobileHeader}`}>
-        <Link href="/" className="mobile-brand" aria-label="GreenSprout home">
-          <Image src="/brand/greensprout-logo.png" alt="GreenSprout Hydroseeding" width={116} height={106} priority />
-        </Link>
-        <Link href="/quote" className={styles.mobileQuote} aria-label="Get a quote">
-          <FilePenLine size={28} strokeWidth={1.85} aria-hidden="true" />
-          <strong>Get a quote</strong>
-        </Link>
-        <Link href="https://wa.me/254700355113" className="mobile-action mobile-message" aria-label="Chat with GreenSprout on WhatsApp"><span className="whatsapp-mark"><FaWhatsapp aria-hidden="true" /></span></Link>
-        <a href="tel:+254700355113" className="mobile-action mobile-phone" aria-label="Call GreenSprout at +254 700 355 113"><FaPhoneAlt aria-hidden="true" /></a>
-        <Dialog.Root>
-          <Dialog.Trigger asChild><button className="mobile-action mobile-menu" aria-label="Open navigation"><Menu /></button></Dialog.Trigger>
-          <Dialog.Portal>
-            <Dialog.Overlay className="drawer-overlay" />
-            <Dialog.Content className="mobile-drawer" aria-describedby={undefined}>
-              <Dialog.Title className="sr-only">GreenSprout navigation</Dialog.Title>
-              <div className="drawer-top"><span>Explore GreenSprout</span><Dialog.Close className="drawer-close" aria-label="Close navigation"><X /></Dialog.Close></div>
-              <nav aria-label="Mobile navigation" className="drawer-nav">
-                {navigation.map((item) => (
-                  <div key={item.label} className="drawer-group">
-                    {item.children ? <>
-                      <button className="drawer-primary" onClick={() => setOpenMobile(openMobile === item.label ? null : item.label)} aria-expanded={openMobile === item.label}>
-                        {item.label}<span>{openMobile === item.label ? "−" : "+"}</span>
-                      </button>
-                      {openMobile === item.label && <div className="drawer-children">
-                        {item.children.map((child) => <Dialog.Close asChild key={child.title}><Link href={child.href}>{child.title}</Link></Dialog.Close>)}
-                      </div>}
-                    </> : <Dialog.Close asChild><Link className="drawer-primary" href={item.href}>{item.label}</Link></Dialog.Close>}
+  return (
+    <header id="top" className={styles.header}>
+      {(["/", "/about", "/about/margaret-nyambura-ochieng", "/investors"].includes(pathname) || pathname === "/services" || pathname.startsWith("/services/") || pathname === "/industries" || pathname.startsWith("/industries/")) && <a href="#main-content" className={styles.skip}>Skip to content</a>}
+      <div className={styles.utilityBar}>
+        <div className={styles.chromeContainer}>
+          <span className={styles.location}>Hydroseeding &amp; landscaping · Kenya</span>
+          <div className={styles.utilityLinks}>
+            <a href="mailto:greensprouthydroseedingltd@gmail.com" className={styles.utilityEmail}><Mail size={15} aria-hidden="true" /> Email us</a>
+            <a href="tel:+254700355113"><Phone size={14} aria-hidden="true" /> 0700 355 113</a>
+            <a href="https://wa.me/254700355113" className={styles.whatsapp}><FaWhatsapp aria-hidden="true" /> WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div className={styles.navBar}>
+        <div className={styles.chromeContainer}>
+          <Link href="/" onClick={closeMenu} className={styles.logo} aria-label="GreenSprout home">
+            <Image src="/brand/greensprout-logo.png" alt="GreenSprout Hydroseeding" width={104} height={96} priority />
+          </Link>
+          <nav ref={nav} className={styles.desktopNav} aria-label="Primary navigation" onKeyDown={event => {
+            if (event.key === "Escape" && openDesktop) {
+              const trigger = nav.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"]');
+              setOpenDesktop(null);
+              trigger?.focus();
+            }
+          }}>
+            {menus.map((entry, index) => {
+              const active = isCurrent(pathname, entry);
+              return <div key={entry.label} className={styles.navItem}>
+                {entry.children ? <>
+                  <button type="button" className={`${styles.navLink} ${active ? styles.active : ""}`} aria-expanded={openDesktop === entry.label} aria-controls={`gs-menu-${index}`} onClick={() => setOpenDesktop(openDesktop === entry.label ? null : entry.label)}>
+                    {entry.label}<ChevronDown size={14} aria-hidden="true" />
+                  </button>
+                  <div id={`gs-menu-${index}`} hidden={openDesktop !== entry.label} className={styles.dropdown}>
+                    <div className={styles.megaFeature} data-menu={entry.label}>
+                      <div className={styles.megaImage}>{entry.image && <Image src={entry.image} alt={entry.label === "About us" ? founder.name : ""} fill sizes="(max-width: 1180px) 340px, 450px" />}</div>
+                      <div className={styles.megaIntro}><h2>{entry.label}</h2><p>{entry.intro}</p><Link href={entry.href} onClick={closeMenu}>Explore {entry.label.toLowerCase()}</Link></div>
+                    </div>
+                    <div className={styles.megaLinks}>
+                      {entry.children.map(child => <Link href={child.href} key={child.href} onClick={closeMenu} aria-current={pathname === child.href ? "page" : undefined}>{child.label}</Link>)}
+                    </div>
                   </div>
-                ))}
-              </nav>
-              <div className="drawer-contact"><p>Have a site in mind?</p><Dialog.Close asChild><Link href="/quote">Get a quote <span>↗</span></Link></Dialog.Close></div>
-              <div className="drawer-social"><h2>Follow GreenSprout</h2><SocialLinks /></div>
-            </Dialog.Content>
-          </Dialog.Portal>
-        </Dialog.Root>
+                </> : <Link className={`${styles.navLink} ${active ? styles.active : ""}`} href={entry.href} aria-current={active ? "page" : undefined} onClick={closeMenu}>{entry.label}</Link>}
+              </div>;
+            })}
+          </nav>
+          <Link href="/quote" className={styles.quoteButton} onClick={closeMenu}>Get a quote</Link>
+          <Dialog.Root open={mobileOpen} onOpenChange={open => { setMobileOpen(open); if (!open) setMobileGroup(null); }}>
+            <Dialog.Trigger asChild><button className={styles.menuTrigger} type="button" aria-label="Open navigation"><Menu size={26} strokeWidth={1.8} /></button></Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className={styles.mobileOverlay} />
+              <Dialog.Content className={styles.mobileDrawer} aria-describedby={undefined}>
+                <div className={styles.drawerHead}>
+                  <Dialog.Title>Menu</Dialog.Title>
+                  <Dialog.Close asChild><button type="button" aria-label="Close navigation" className={styles.drawerClose}><X size={25} /></button></Dialog.Close>
+                </div>
+                <nav aria-label="Mobile navigation" className={styles.mobileNav}>
+                  {menus.map(entry => <div key={entry.label}>
+                    {entry.children ? <>
+                      <button type="button" className={styles.mobileNavLink} aria-expanded={mobileGroup === entry.label} onClick={() => setMobileGroup(mobileGroup === entry.label ? null : entry.label)}>{entry.label}<ChevronDown size={18} aria-hidden="true" /></button>
+                      {mobileGroup === entry.label && <div className={styles.mobileSubnav}><Link href={entry.href} onClick={closeMenu}>Explore {entry.label.toLowerCase()}</Link>{entry.children.map(child => <Link href={child.href} key={child.href} onClick={closeMenu} aria-current={pathname === child.href ? "page" : undefined}>{child.label}</Link>)}</div>}
+                    </> : <Link href={entry.href} className={styles.mobileNavLink} onClick={closeMenu} aria-current={pathname === entry.href ? "page" : undefined}>{entry.label}</Link>}
+                  </div>)}
+                </nav>
+                <div className={styles.drawerBottom}>
+                  <Link className={styles.quoteButton} href="/quote" onClick={closeMenu}>Request a quote</Link>
+                  <a href="tel:+254700355113"><Phone size={16} aria-hidden="true" /> 0700 355 113</a>
+                  <a href="https://wa.me/254700355113"><FaWhatsapp aria-hidden="true" /> WhatsApp us</a>
+                </div>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
+        </div>
       </div>
     </header>
   );

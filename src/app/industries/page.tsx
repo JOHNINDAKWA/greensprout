@@ -1,24 +1,22 @@
-import { CompanyProfileDownload } from "@/components/documents/company-profile-download";
-import { pageMetadata } from "@/lib/seo";
-import { photo } from "@/data/image-library";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
-import { SiteFooter } from "@/components/layout/site-footer";
+import { Check } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
-import { ButtonLink } from "@/components/ui/button-link";
-import { industries } from "@/data/industries";
-
-export const metadata: Metadata = pageMetadata({ title: "Landscaping & Revegetation for Kenyan Industries", description: "Explore vegetation establishment, erosion control and landscaping solutions for property, infrastructure, public-sector and conservation projects in Kenya.", path: "/industries" });
-
-export default function IndustriesPage() {
-  return <><SiteHeader/><main>
-    <section className="industries-hero"><Image src={photo.landscapeEstate} alt="Established lawns and landscaped commercial property" fill priority sizes="100vw"/><div className="industries-hero-shade"/><div className="page-shell industries-hero-content"><p className="eyebrow light">Industries we support</p><h1>Landscape services by industry.</h1><p>Every site has different users, risks, standards and maintenance needs. We adapt the technical approach to the reality of your sector.</p><ButtonLink href="/quote" label="Discuss your project" variant="light"/><a className="section-scroll-cue" href="#explore-industries"><span>Scroll to explore industries</span><span className="section-scroll-cue-arrow" aria-hidden="true">↓</span></a></div></section>
-    <section className="industries-intro"><div className="page-shell center-heading"><p className="eyebrow">Sector experience</p><h2>Find services for your sector.</h2><p>Choose your sector to see the common challenges, relevant services and outcomes we can help you plan.</p></div></section>
-    <section id="explore-industries" className="industries-directory"><div className="page-shell industries-directory-grid">{industries.map((industry,index)=><Link key={industry.slug} href={`/industries/${industry.slug}`} className="industry-directory-card"><Image src={industry.heroImage} alt={industry.name} fill sizes="(max-width:900px) 100vw, 50vw"/><div className="industry-card-shade"/><span>0{index+1}</span><div><p>{industry.eyebrow}</p><h2>{industry.name}</h2><strong>Explore this industry <ArrowRight/></strong></div></Link>)}</div></section>
-    <CompanyProfileDownload />
-    <section className="industry-overview-cta"><div className="page-shell"><p className="eyebrow light">Not sure where you fit?</p><h2>Discuss your site requirements.</h2><ButtonLink href="/quote" label="Request a site discussion" variant="light"/></div></section>
-  </main><SiteFooter/></>;
+import { SiteFooter } from "@/components/layout/site-footer";
+import { IndustryCards } from "@/components/services/industry-showcase";
+import { ServiceContact, ProfileDownload } from "@/components/services/service-showcase";
+import { companyProfile } from "@/data/company-profile";
+import { photo } from "@/data/image-library";
+import { pageMetadata } from "@/lib/seo";
+import common from "../company-pages.module.css";
+import styles from "./industry-design.module.css";
+export const metadata:Metadata=pageMetadata({title:"Landscaping & Revegetation for Kenyan Industries",description:"Vegetation establishment, erosion control and landscaping solutions for property, infrastructure, public-sector and conservation projects in Kenya.",path:"/industries"});
+export default function IndustriesPage(){
+ return <><SiteHeader/><main id="main-content" className={common.page}>
+  <section className={styles.overviewHero}><div className={common.narrow}><div className={styles.overviewGrid}><div className={styles.overviewImage}><Image src={photo.roadsideRevegetation} alt="Green roadside embankment and open landscape" fill priority sizes="(max-width:800px) 100vw,720px"/></div><div className={styles.overviewCopy}><h1>Industries we serve</h1><p>From homes and hospitality to major infrastructure, we tailor land and landscape services to your sector.</p><Link href="#explore-industries" className={common.button}>Explore industries</Link></div></div></div></section>
+  <section id="explore-industries" className={styles.sectorBand}><div className={common.narrow}><div className={styles.bandHeader}><div><h2>The right solution for your sector</h2><p>Explore the services and site needs of each industry.</p></div></div><IndustryCards/></div></section>
+  <section className={common.section}><div className={common.narrow}><div className={styles.featureGrid}><div className={styles.collage}><div className={styles.largePhoto}><Image src={photo.siteAssessment} alt="Assessment of field conditions" fill sizes="(max-width:800px) 100vw,640px"/></div><div className={styles.smallPhoto}><Image src={photo.erosionMatting} alt="Erosion control installation" fill sizes="(max-width:800px) 45vw,275px"/></div></div><div><h2>Different sites. The same care for the land.</h2><p>Every sector has its own requirements. We consider intended use, soil, water, access and realistic maintenance before choosing a solution.</p><ul className={styles.checks}><li><Check size={20}/>Site-based recommendations</li><li><Check size={20}/>Methods matched to scale and terrain</li><li><Check size={20}/>Clear responsibilities and care plans</li></ul><Link className={common.button} href="/consulting">Explore our approach</Link></div></div></div></section>
+  <ProfileDownload href={companyProfile.pdfPath} cover={companyProfile.cover} filename={companyProfile.filename}/><ServiceContact quote="/quote"/>
+ </main><SiteFooter/></>;
 }

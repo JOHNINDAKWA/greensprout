@@ -107,3 +107,9 @@ export const services: Service[] = [
 ];
 
 export const getService = (slug: string) => services.find((service) => service.slug === slug);
+
+// The five client-facing service categories. Supporting assessment and coordination
+// routes remain accessible for consulting and existing links.
+export const coreServices = services.filter(service => [
+  "hydroseeding", "lawn-care-maintenance", "sod-installation-landscaping", "erosion-control", "land-rehabilitation",
+].includes(service.slug));

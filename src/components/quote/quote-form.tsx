@@ -16,9 +16,8 @@ const serviceOptions: Option[] = [
   { value: coordinationOffer.value, label: coordinationOffer.title },
   ...makeOptions([
   ["lawn-care-maintenance", "Lawn Care & Maintenance"], ["sod-installation-landscaping", "Sod Installation & Landscaping"],
-  ["project-support", "Project support"], ["technical-service", "Other technical service"],
+  ["technical-service", "Other technical service"],
   ["erosion-control", "Erosion control"], ["land-rehabilitation", "Land rehabilitation"],
-  ["landscape-establishment", "Landscape establishment"],
   ]),
 ];
 const priceGuide: Record<string, { price: string; detail: string }> = Object.fromEntries([
@@ -34,7 +33,8 @@ const materialsOptions = makeOptions([["Not yet", "Not yet"], ["Photos available
 const clippingMethods = makeOptions([["help", "Recommend the suitable option"], ["in-place", "Leave rear-discharged clippings where suitable"], ["collect", "Collect clippings separately after mowing" ]]);
 
 export function QuoteForm({ initialService, initialMethod }: { initialService: string; initialMethod?: string }) {
-  const [service, setService] = useState<Option>(serviceOptions.find(option => option.value === initialService) ?? serviceOptions[0]);
+  const requestedService = initialService === "project-support" ? "project-coordination" : initialService === "landscape-establishment" ? "not-sure" : initialService;
+  const [service, setService] = useState<Option>(serviceOptions.find(option => option.value === requestedService) ?? serviceOptions[0]);
   const [timing, setTiming] = useState<Option>(timingOptions[0]);
   const [budget, setBudget] = useState<Option>(budgetOptions[0]);
   const [materials, setMaterials] = useState<Option>(materialsOptions[0]);
