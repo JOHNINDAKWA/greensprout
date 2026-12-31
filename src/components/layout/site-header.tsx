@@ -29,7 +29,8 @@ const menus: MenuEntry[] = [
     { label: "Ways to get started", href: "/consulting#ways-to-start" },
     { label: "Individual consulting services", href: "/consulting#individual-services" },
     { label: "Technical planning & coordination", href: "/consulting#coordination" },
-    { label: "Request a site assessment", href: "/quote?service=site-assessment" },
+    { label: "Site assessment", href: "/services/site-assessment" },
+    { label: "Project coordination & supervision", href: "/services/project-support" },
   ] },
   { label: "About us", href: "/about", intro: "Get to know GreenSprout, our people and our approach.", image: photo.founderPortrait, children: [
     { label: "Our founder", href: founder.path },
@@ -69,7 +70,7 @@ export function SiteHeader() {
 
   return (
     <header id="top" className={styles.header}>
-      {(["/", "/about", "/about/margaret-nyambura-ochieng", "/investors"].includes(pathname) || pathname === "/services" || pathname.startsWith("/services/") || pathname === "/industries" || pathname.startsWith("/industries/")) && <a href="#main-content" className={styles.skip}>Skip to content</a>}
+      <a href="#main-content" className={styles.skip}>Skip to content</a>
       <div className={styles.utilityBar}>
         <div className={styles.chromeContainer}>
           <span className={styles.location}>Hydroseeding &amp; landscaping · Kenya</span>
@@ -102,7 +103,7 @@ export function SiteHeader() {
                   <div id={`gs-menu-${index}`} hidden={openDesktop !== entry.label} className={styles.dropdown}>
                     <div className={styles.megaFeature} data-menu={entry.label}>
                       <div className={styles.megaImage}>{entry.image && <Image src={entry.image} alt={entry.label === "About us" ? founder.name : ""} fill sizes="(max-width: 1180px) 340px, 450px" />}</div>
-                      <div className={styles.megaIntro}><h2>{entry.label}</h2><p>{entry.intro}</p><Link href={entry.href} onClick={closeMenu}>Explore {entry.label.toLowerCase()}</Link></div>
+                      <div className={styles.megaIntro}><h2>{entry.label}</h2><p>{entry.intro}</p><Link href={entry.href} onClick={closeMenu}>{entry.label === "Services" ? "Explore All Services" : entry.label === "Industries" ? "Explore All Industries" : entry.label === "About us" ? "About GreenSprout" : "Explore Consulting"}</Link></div>
                     </div>
                     <div className={styles.megaLinks}>
                       {entry.children.map(child => <Link href={child.href} key={child.href} onClick={closeMenu} aria-current={pathname === child.href ? "page" : undefined}>{child.label}</Link>)}
@@ -126,7 +127,7 @@ export function SiteHeader() {
                   {menus.map(entry => <div key={entry.label}>
                     {entry.children ? <>
                       <button type="button" className={styles.mobileNavLink} aria-expanded={mobileGroup === entry.label} onClick={() => setMobileGroup(mobileGroup === entry.label ? null : entry.label)}>{entry.label}<ChevronDown size={18} aria-hidden="true" /></button>
-                      {mobileGroup === entry.label && <div className={styles.mobileSubnav}><Link href={entry.href} onClick={closeMenu}>Explore {entry.label.toLowerCase()}</Link>{entry.children.map(child => <Link href={child.href} key={child.href} onClick={closeMenu} aria-current={pathname === child.href ? "page" : undefined}>{child.label}</Link>)}</div>}
+                      {mobileGroup === entry.label && <div className={styles.mobileSubnav}><Link href={entry.href} onClick={closeMenu}>{entry.label === "Services" ? "Explore All Services" : entry.label === "Industries" ? "Explore All Industries" : entry.label === "About us" ? "About GreenSprout" : "Explore Consulting"}</Link>{entry.children.map(child => <Link href={child.href} key={child.href} onClick={closeMenu} aria-current={pathname === child.href ? "page" : undefined}>{child.label}</Link>)}</div>}
                     </> : <Link href={entry.href} className={styles.mobileNavLink} onClick={closeMenu} aria-current={pathname === entry.href ? "page" : undefined}>{entry.label}</Link>}
                   </div>)}
                 </nav>

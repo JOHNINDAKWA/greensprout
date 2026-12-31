@@ -16,7 +16,7 @@ const services = [
   { title: "Hydroseeding", href: "/services/hydroseeding", image: photo.hydroHero, copy: "Establish grass on large, bare or difficult terrain." },
   { title: "Lawn Care & Maintenance", href: "/services/lawn-care-maintenance", image: photo.lawnMower, copy: "Professional mowing and upkeep for lawns and larger grounds." },
   { title: "Sod Installation & Landscaping", href: "/services/sod-installation-landscaping", image: photo.sodHero, copy: "Natural turf and practical landscape preparation." },
-  { title: "Erosion control", href: "/services/erosion-control", image: photo.erosionMatting, copy: "Protect slopes, embankments and exposed soil." },
+  { title: "Erosion Control & Slope Protection", href: "/services/erosion-control", image: photo.erosionGabions, copy: "Manage runoff, protect exposed soil and coordinate suitable retaining works." },
   { title: "Land rehabilitation", href: "/services/land-rehabilitation", image: photo.landRehabilitation, copy: "Restore vegetation and stabilise disturbed land." },
 ];
 const process = [
@@ -56,7 +56,7 @@ export default function Home(){
         </div>
       </section>
       <section id="about" className={styles.difference}>
-        <div className={styles.container}><div className={styles.split}><div className={styles.splitPhoto}><Image src={photo.siteAssessment} alt="Assessing grass and ground conditions" fill sizes="(max-width: 800px) 100vw, 650px"/></div><div className={styles.splitCopy}>
+        <div className={styles.container}><div className={styles.split}><div className={styles.splitPhoto}><Image src={photo.grassSurvey} alt="Assessing grass and ground conditions" fill sizes="(max-width: 800px) 100vw, 650px"/></div><div className={styles.splitCopy}>
           <h2>Good landscapes start with the right groundwork.</h2>
           <p>We assess your site and recommend a solution that suits the land, your needs and your budget.</p>
           <ul className={styles.checkList}><li><Check/>Practical advice based on your site</li><li><Check/>Clear costs and responsibilities</li><li><Check/>Support from planning to maintenance</li></ul>

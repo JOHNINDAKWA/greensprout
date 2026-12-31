@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { CompanyProfileDownload } from "@/components/documents/company-profile-download";
-import styles from "@/components/documents/company-profile-download.module.css";
-import { ButtonLink } from "@/components/ui/button-link";
+import Image from "next/image";
+import Link from "next/link";
+import { Download, FileText, Files, HardDrive } from "lucide-react";
+import { photo } from "@/data/image-library";
+import styles from "./profile-page.module.css";
 import { JsonLd } from "@/components/seo/json-ld";
 import { companyProfile } from "@/data/company-profile";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
@@ -37,24 +39,21 @@ export default function CompanyProfilePage() {
         },
       }} />
       <SiteHeader />
-      <main>
-        <CompanyProfileDownload standalone />
-        <section className={styles.landingDetails} aria-labelledby="profile-contents">
-          <div className={`page-shell ${styles.landingGrid}`}>
-            <div>
-              <p className="eyebrow">Inside the profile</p>
-              <h2 id="profile-contents">A guide to our company and services.</h2>
-              <p>Share the GreenSprout company profile with your project team, procurement department, business partners or clients. Contact us for current service availability and a quotation tailored to your site.</p>
-              <ButtonLink href="/contact" label="Contact GreenSprout" variant="forest" />
-            </div>
-            <ul>
-              <li><strong>Who we are</strong> Our purpose, expertise, project approach and growth direction.</li>
-              <li><strong>Landscape and specialist solutions</strong> Lawn care, natural turf, hydroseeding, erosion control, integrated landscape establishment and land rehabilitation.</li>
-              <li><strong>Consulting and project support</strong> Site assessments, planning, budgeting, coordination, supervision and aftercare guidance.</li>
-              <li><strong>Get in touch</strong> Information to help clients start a conversation about their site and project needs.</li>
-            </ul>
+      <main className={styles.page} id="main-content">
+        <header className={`${styles.shell} ${styles.hero}`}>
+          <div className={styles.copy}>
+            <Link href="/about" className={styles.crumb}>About GreenSprout / Company profile</Link>
+            <h1>Get to know GreenSprout.</h1>
+            <p>Explore our company, specialist landscape and land rehabilitation solutions, project approach and consulting services across Kenya in our official company profile.</p>
+            <div className={styles.meta}><span><FileText size={17}/> PDF document</span><span><Files size={17}/> {companyProfile.pages} pages</span><span><HardDrive size={17}/> {companyProfile.size}</span></div>
+            <div className={styles.actions}><a href={companyProfile.pdfPath} download={companyProfile.filename} className={styles.button}><Download size={19}/> Download company profile</a><Link href="/about" className={styles.link}>Learn about GreenSprout</Link></div>
           </div>
-        </section>
+          <div className={styles.coverStage}><a href={companyProfile.pdfPath} download={companyProfile.filename} className={styles.preview} aria-label="Download the GreenSprout company profile"><Image src={companyProfile.cover} alt="GreenSprout Hydroseeding Ltd company profile cover" width={990} height={1400} sizes="(max-width:900px) 265px,310px" className={styles.cover} priority/></a></div>
+        </header>
+        <section className={styles.inside}><div className={styles.shell}><div className={styles.insideHeader}><h2>Inside the company profile.</h2><p>Share this document with your project team, procurement department, business partners or clients.</p></div><div className={styles.insideGrid}>
+          {[{title:"Who we are",image:photo.aboutHero,copy:"Our purpose, expertise, project approach and growth direction."},{title:"Landscape & specialist solutions",image:photo.hydroServiceHero,copy:"Lawn care, natural turf, hydroseeding, erosion control, landscape establishment and rehabilitation."},{title:"Consulting & project support",image:photo.siteAssessment,copy:"Site assessment, planning, budgets, coordination, supervision and aftercare guidance."},{title:"Working with us",image:photo.investorHero,copy:"Information to help clients begin a conversation about their project needs."}].map(item=><article key={item.title}><div className={styles.image}><Image src={item.image} alt="" fill sizes="(max-width:540px) 100vw,(max-width:900px) 50vw,320px"/></div><div><h3>{item.title}</h3><p>{item.copy}</p></div></article>)}
+        </div></div></section>
+        <section className={styles.cta}><div className={styles.shell}><div><h2>Let’s talk about your project.</h2><p>Contact us for current service availability and a quotation tailored to your site.</p></div><Link href="/contact" className={styles.light}>Contact GreenSprout</Link></div></section>
       </main>
       <SiteFooter />
     </>

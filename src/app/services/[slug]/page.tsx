@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ServiceShowcase, serviceVisual } from "@/components/services/service-showcase";
+import { SpecialistService, specialistSlugs } from "@/components/services/specialist-service";
 import { JsonLd } from "@/components/seo/json-ld";
 import { serviceSeo } from "@/lib/seo-content";
 import { breadcrumbs, serviceSchema } from "@/lib/structured-data";
@@ -16,5 +17,5 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
 }
 export default async function ServicePage({params}:{params:Promise<{slug:string}>}){
   const service=getService((await params).slug);if(!service)notFound();
-  return <><JsonLd data={serviceSchema(service)}/><JsonLd data={breadcrumbs([{name:"Services",path:"/services"},{name:service.name,path:`/services/${service.slug}`}])}/><SiteHeader/><ServiceShowcase service={service}/><SiteFooter/></>;
+  return <><JsonLd data={serviceSchema(service)}/><JsonLd data={breadcrumbs([{name:"Services",path:"/services"},{name:service.name,path:`/services/${service.slug}`}])}/><SiteHeader/>{specialistSlugs.includes(service.slug)?<SpecialistService service={service}/>:<ServiceShowcase service={service}/>}<SiteFooter/></>;
 }

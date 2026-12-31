@@ -8,7 +8,8 @@ const nextConfig: NextConfig = {
 { source: "/docs/greensprout-investment-brief.pdf", headers: [{ key: "X-Robots-Tag", value: "noindex, noarchive" }] }];
   },
   images: {
-    unoptimized: true,
+    formats: ["image/webp"],
+    minimumCacheTTL: 86400,
   },
 };
 

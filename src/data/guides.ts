@@ -24,13 +24,14 @@ export const guides: Guide[] = [
   },
   {
     slug: "when-does-a-slope-need-erosion-control", title: "When does a slope need erosion control?", category: "Protecting soil", readTime: "4 min read", image: photo.erosionRunoff,
-    summary: "Warning signs to look for on slopes, embankments and disturbed ground.",
+    summary: "Recognise surface erosion and slope risks, and compare drainage, vetiver, gabions and other practical methods in Kenya.",
     intro: "A slope can lose soil before grass has time to establish. Spotting the signs early helps you choose the right protection for the ground.",
     sections: [
       { heading: "Look for water paths and moving soil", paragraphs: ["Small channels, exposed roots, sediment at the bottom of a slope and muddy runoff after rain are useful warning signs. A steep surface with little vegetation may be vulnerable even before visible damage appears.", "Where water is concentrated, the flow itself may need to be addressed before planting."] },
-      { heading: "Match protection to the site", paragraphs: ["Slope angle, soil type, rainfall, drainage and intended use affect the solution. Depending on the site, work may combine grading, drainage measures, temporary protection and vegetation establishment.", "A site visit is especially valuable where erosion threatens a road, building, watercourse or neighbouring property."] },
+      { heading: "Match protection to the site", paragraphs: ["Slope angle, soil type, rainfall, drainage and intended use affect the solution. Depending on the site, work may combine grading, drainage measures, temporary protection and vegetation establishment.", "A site visit is especially valuable where erosion threatens a road, building, watercourse or neighbouring property. Kenyan road-design guidance describes drainage, grassing and selected protective structures, but structural works must be designed for the actual site."] },
       { heading: "Check the plan after rain", paragraphs: ["Inspect the area during the establishment period and after significant rainfall. Early repairs are easier than rebuilding a badly damaged slope.", "Ask who is responsible for watering, inspections and follow-up when reviewing a proposal."] },
     ],
+    sources: [{title:"Kenya Ministry of Transport and Infrastructure: Road Design Manual, Part 3, erosion control",url:"https://transport.go.ke/sites/default/files/2023-07/Part%203%20-%20Materials%20and%20Pavement%20Design%20for%20New%20Roads.pdf#page=71"},{title:"Tea Research Foundation of Kenya: Soil Conservation Manual",url:"https://teaboard.or.ke/images/downloads/manuals-handbooks/soil-conservation-manual-1st-edition-2012.pdf"},{title:"ThinkHazard: Landslide considerations in Kenya",url:"https://thinkhazard.org/en/report/133-kenya/LS"}],
   },
   {
     slug: "prepare-soil-before-growing-grass", title: "How to prepare soil before growing grass", category: "Site preparation", readTime: "4 min read", image: photo.soilPreparation,
@@ -54,7 +55,7 @@ export const guides: Guide[] = [
     sources: [{ title: "University of Massachusetts: Turf establishment and renovation", url: "https://www.umass.edu/agriculture-food-environment/book/export/html/24556" }, { title: "University of California: Hydroseeding", url: "https://ipm.ucanr.edu/TOOLS/TURF/SITEPREP/hydrosd.html" }],
   },
   {
-    slug: "how-long-does-hydroseeding-take", title: "How long does hydroseeding take to become a lawn?", category: "Growing grass", readTime: "5 min read", image: photo.aftercareIrrigation,
+    slug: "how-long-does-hydroseeding-take", title: "How long does hydroseeding take to become a lawn?", category: "Growing grass", readTime: "5 min read", image: photo.hydroComparison,
     summary: "Why a sprayed green surface is only the beginning of grass establishment.",
     intro: "Hydroseeding is a planting method, not an instant lawn. The time between application and a usable grass surface varies too much to promise one date for every site.",
     sections: [

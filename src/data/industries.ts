@@ -57,7 +57,7 @@ export const industries: Industry[] = [
       { title: "Quality control", copy: "Inspection and reporting around preparation, materials, application and establishment." },
     ],
     services: [
-      { title: "Erosion control", copy: "Protect exposed soil and manage the damaging movement of surface water.", href: "/services/erosion-control" },
+      { title: "Erosion control", copy: "Drainage, surface protection, vegetation and coordination of specialist retaining works where appropriate.", href: "/services/erosion-control" },
       { title: "Hydroseeding", copy: "Apply seed, mulch and nutrients efficiently across broad or sloping ground.", href: "/services/hydroseeding" },
       { title: "Project support", copy: "Coordinate implementation, inspections, reporting and handover.", href: "/services/project-support" },
     ],
@@ -104,7 +104,7 @@ export const industries: Industry[] = [
     ],
     services: [
       { title: "Land rehabilitation", copy: "Rebuild stable vegetation on bare, compacted or degraded areas.", href: "/services/land-rehabilitation" },
-      { title: "Erosion control", copy: "Address soil loss and vulnerable slopes with combined practical methods.", href: "/services/erosion-control" },
+      { title: "Erosion control", copy: "Practical options including runoff management, contour planting, terraces and surface protection.", href: "/services/erosion-control" },
       { title: "Site assessment", copy: "Identify site limitations and the best next step before implementation.", href: "/services/site-assessment" },
       { title: "Project support", copy: "Plan, coordinate and inspect suitable landscape work.", href: "/services/project-support" },
     ],

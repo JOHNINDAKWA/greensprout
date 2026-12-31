@@ -25,7 +25,7 @@ export const services: Service[] = [
     process: [{title:"Site visit",copy:"We inspect the soil, slope, drainage, access and size."},{title:"Soil preparation",copy:"The ground is cleared, loosened and improved where necessary."},{title:"Mix preparation",copy:"Seed, water, mulch, fertiliser and approved additives are mixed."},{title:"Application",copy:"The mixture is sprayed evenly over the prepared surface."},{title:"Watering",copy:"A watering schedule supports germination and early growth."},{title:"Follow-up",copy:"We review coverage and advise on mowing, feeding and repairs."}],
     heroImage: photo.hydroHero, gallery: [photo.hydroMachine, photo.hydroApplication, photo.hydroEarthworks, photo.hydroSlope],
     idealImages: [photo.landscapeEstate, photo.publicGrounds, photo.hydroSlope, photo.landscapeEstate, photo.hydroSlope, photo.roadsideRevegetation],
-    processImages: [photo.siteAssessment, photo.soilPreparation, photo.hydroMachine, photo.hydroApplication, photo.aftercareIrrigation, photo.qualityInspection]
+    processImages: [photo.agronomist, photo.soilPreparation, photo.hydroMachine, photo.hydroApplication, photo.aftercareIrrigation, photo.qualityInspection]
   },
   {
     slug: "lawn-care-maintenance", name: "Lawn Care & Maintenance", short: "Professional mowing and grass management for established lawns, estates and larger managed grounds.",
@@ -50,18 +50,18 @@ export const services: Service[] = [
     processImages: [photo.siteAssessment,photo.projectPlanning,photo.soilPreparation,photo.sodDetail,photo.aftercareIrrigation,photo.sodComparison]
   },
   {
-    slug: "erosion-control", name: "Erosion control", short: "Specialist slope and soil protection for suitable sites.",
-    definition: "Erosion control starts by understanding where water comes from, how it moves and which areas are losing soil. We then recommend vegetation, matting, drainage support or a combination suited to the risk and budget.",
-    explanation: ["We trace the movement of rainwater and runoff before recommending a treatment. This helps address the cause of soil loss instead of covering only the visible damage.", "Depending on the slope and risk, the answer may include grass establishment, erosion-control blankets, surface-water guidance, soil reshaping or several methods working together.", "The goal is a stable surface that can withstand local weather, protect nearby property and become easier to maintain over time."],
-    idealFor: ["Road embankments", "Construction sites", "Steep residential compounds", "Drainage channels", "River and water edges", "Bare soil exposed to heavy rain"],
-    benefits: ["Reduces soil loss", "Protects slopes and nearby property", "Slows damaging surface runoff", "Supports vegetation establishment", "Improves the appearance of disturbed areas", "Can combine natural and structural methods"],
-    process: [{title:"Inspect",copy:"We identify erosion signs, slope conditions and water paths."},{title:"Measure risk",copy:"We assess severity, soil type and areas needing urgent protection."},{title:"Design",copy:"We select suitable control and vegetation methods."},{title:"Prepare",copy:"The slope and drainage paths are prepared safely."},{title:"Install",copy:"The agreed erosion-control materials are installed."},{title:"Monitor",copy:"We check performance after rainfall and vegetation growth."}],
-    heroImage: photo.hydroSlope, gallery: [photo.erosionRunoff, photo.erosionMatting, photo.roadsideRevegetation],
-    idealImages: [photo.erosionMatting, photo.erosionRunoff, photo.erosionRunoff, photo.erosionMatting, photo.erosionRunoff, photo.erosionRunoff],
-    processImages: [photo.erosionRunoff, photo.siteAssessment, photo.projectPlanning, photo.soilPreparation, photo.erosionMatting, photo.qualityInspection]
+    slug: "erosion-control", name: "Erosion Control & Slope Protection", short: "Practical soil protection for Kenyan homes, farms, estates and development sites: drainage, planting, surface protection and coordinated structural works where necessary.",
+    definition: "Erosion control begins with understanding the water, soil and stability of the ground. We help select a practical mix of runoff management, ground cover and protective works that suits the site, its access and budget.",
+    explanation: ["For stable ground, vegetation, grass contour strips, mulch and suitable erosion blankets can reduce surface soil loss. Concentrated water often needs appropriate drainage and a protected discharge point before planting.", "Where an embankment is undercut, steep or potentially unstable, grass is not a substitute for structural support. A qualified civil or geotechnical engineer must assess the need for drainage design, retaining structures or gabion protection, with civil works coordinated through suitable contractors.", "Hydroseeding is one possible vegetation method, not a requirement. Manual grass planting, turf or other appropriate vegetation can be better for small sites or difficult access."],
+    idealFor: ["Hillside homes & residential compounds", "Farms and sloping gardens", "Estates, schools and institutions", "Access roads and private driveways", "Construction slopes and disturbed land", "Road embankments, subject to authority approval"],
+    benefits: ["Address the causes of surface soil loss", "Reduce damaging runoff where feasible", "Protect prepared soil during establishment", "Combine locally obtainable materials and vegetation", "Plan specialist works where necessary", "Agree maintenance and follow-up"],
+    process: [{title:"Assess the site",copy:"Review erosion, runoff, slope, access, boundaries and nearby structures."},{title:"Establish risk",copy:"Identify whether the problem is surface erosion or possible slope instability; refer structural risks for specialist assessment."},{title:"Agree the approach",copy:"Compare suitable methods, local material availability, contractor roles and estimated costs."},{title:"Manage water & ground",copy:"Arrange agreed drainage and any engineered protective works before planting."},{title:"Protect & establish",copy:"Apply the agreed surface protection and vegetation method when the ground is suitable."},{title:"Monitor & maintain",copy:"Agree inspections, establishment care and repairs after significant rainfall."}],
+    heroImage: photo.erosionGabions, gallery: [photo.erosionRunoff, photo.erosionMatting, photo.roadsideRevegetation],
+    idealImages: [photo.erosionRunoff, photo.hydroSlope, photo.publicGrounds, photo.roadsideRevegetation, photo.erosionMatting, photo.hydroSlope],
+    processImages: [photo.siteAssessment, photo.grassSurvey, photo.projectPlanning, photo.soilPreparation, photo.erosionMatting, photo.qualityInspection]
   },
   {
-    slug: "landscape-establishment", name: "Landscape establishment", short: "Integrated ground-establishment projects, including hydroseeding.",
+    slug: "landscape-establishment", name: "Landscape establishment", short: "A coordinated approach to soil preparation, grass installation and early maintenance, combining our existing lawn and landscaping services.",
     definition: "Landscape establishment covers the practical work required to create a new green area—from understanding the intended use to soil preparation, grass selection, installation and early maintenance.",
     explanation: ["A successful landscape begins with how the space will be used. A family lawn, school field, hotel garden and commercial compound do not need the same grass, finish or maintenance plan.", "We connect the site assessment, soil preparation, species selection, quantities, installation and early care so the work follows one clear plan.", "This approach gives the client a landscape that looks considered, suits the site and has a realistic path to healthy establishment."],
     idealFor: ["Homes and estates", "Schools and institutions", "Hotels and resorts", "Office compounds", "Public recreation areas", "New developments"],
@@ -80,7 +80,7 @@ export const services: Service[] = [
     process: [{title:"Understand damage",copy:"We identify compaction, erosion and soil limitations."},{title:"Set an outcome",copy:"We agree on the future use and required vegetation."},{title:"Repair ground",copy:"Shaping and soil improvement are planned."},{title:"Select plants",copy:"Suitable grasses and other species are chosen."},{title:"Establish cover",copy:"The approved revegetation method is implemented."},{title:"Review recovery",copy:"Growth, erosion and maintenance needs are monitored."}],
     heroImage: photo.landRehabilitation, gallery: [photo.erosionRunoff, photo.landRehabilitation, photo.agricultureConservation],
     idealImages: [photo.landRehabilitation, photo.landRehabilitation, photo.agricultureConservation, photo.projectCoordination, photo.erosionRunoff, photo.agricultureConservation],
-    processImages: [photo.erosionRunoff, photo.siteAssessment, photo.soilPreparation, photo.grassSurvey, photo.landRehabilitation, photo.qualityInspection]
+    processImages: [photo.erosionRunoff, photo.agronomist, photo.soilPreparation, photo.soilSample, photo.landRehabilitation, photo.qualityInspection]
   },
   {
     slug: "site-assessment", name: "Site assessment", short: "A technical visit that identifies the conditions, risks and information needed before choosing a solution.",

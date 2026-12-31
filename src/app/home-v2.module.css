@@ -194,3 +194,29 @@
  .contact { min-height: 380px; padding: 48px 0; }
 }
 @media(prefers-reduced-motion:reduce) { .heroMessage { animation: none; } .heroPhoto,.heroPanel,.serviceImage img { transition: none; } }
+.heroPhoto[data-slide="0"] img{object-position:50% 78%}
+
+/* Terrain texture stays behind the white headline and controls. */
+.heroPanel{background:#064e13}
+.heroCopy{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 7% 1%,rgba(137,204,54,.22),transparent 64%),linear-gradient(125deg,#08640b,#03441c)}
+.heroCopy::before{content:"";position:absolute;inset:0;background:url("/images/revamp-10/terrain-contours.svg") right bottom/cover no-repeat;z-index:-1;pointer-events:none}
+.heroCopy::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:145%;height:42%;bottom:-32%;right:-16%;border-radius:52% 52% 0 0;transform:rotate(-7deg);background:#a4d47712;box-shadow:0 -24px 0 #a4d47708}
+.home .heroMessage{animation:none;opacity:1}
+.home .heroMessage h1,.home .heroMessage h2{color:#fff!important;opacity:1}
+.home .heroMessage p{color:#effcef!important;opacity:1}
+.home .heroActions .heroButton{background:#fff;color:#07550e!important}
+.home .heroTextLink,.home .heroArrows button{color:#fff!important}
+.heroPhoto{transition:none}
+.heroPhoto[hidden]{display:none!important}
+.heroPhoto[data-slide="1"] img{object-position:59% center}
+.heroArrows button:focus-visible,.heroDots button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:480px){.heroDots{gap:9px}.heroArrows{gap:6px}.heroArrows button{width:38px;height:38px}}
+
+/* Preserve the dot design while increasing its keyboard and touch hit area. */
+.heroDots{gap:4px}
+.heroDots button,.heroDots button[aria-pressed=true]{width:24px;height:28px;position:relative;background:transparent;border-radius:4px;flex-shrink:0}
+.heroDots button::before{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#ffffff70;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.heroDots button[aria-pressed=true]{width:32px}
+.heroDots button[aria-pressed=true]::before{width:32px;border-radius:8px;background:white}
+.heroDots button:hover::before{background:white}
+@media(max-width:360px){.heroControls{gap:5px}.heroDots{gap:2px}.heroArrows{gap:5px}}

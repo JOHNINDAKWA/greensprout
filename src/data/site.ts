@@ -7,7 +7,7 @@ export const navigation: NavItem[] = [
     { title: "Hydroseeding", description: "A specialist method for large or difficult grass establishment.", href: "/services/hydroseeding" },
     { title: "Lawn Care & Maintenance", description: "Professional mowing for established lawns and larger grounds.", href: "/services/lawn-care-maintenance" },
     { title: "Sod Installation & Landscaping", description: "Traditional natural turf and prepared landscapes.", href: "/services/sod-installation-landscaping" },
-    { title: "Erosion control", description: "Specialist slope and exposed-soil protection.", href: "/services/erosion-control" },
+    { title: "Erosion Control & Slope Protection", description: "Drainage, planting, soil protection and specialist retaining works where needed.", href: "/services/erosion-control" },
     { title: "Land rehabilitation", description: "Revegetation work on disturbed land.", href: "/services/land-rehabilitation" },
   ]},
   { label: "Industries", href: "/industries", children: [
@@ -24,7 +24,7 @@ export const navigation: NavItem[] = [
 ];
 
 export const footerGroups = [
-  { title: "What we do", links: ["Hydroseeding", "Lawn Care & Maintenance", "Sod Installation & Landscaping", "Erosion control", "Land rehabilitation", "Site assessment"] },
+  { title: "What we do", links: ["Hydroseeding", "Lawn Care & Maintenance", "Sod Installation & Landscaping", "Erosion control", "Land rehabilitation"] },
   { title: "Consulting", links: ["Consultation", "Site assessment", "Bronze package", "Silver package", "Gold package"] },
   { title: "Explore", links: ["Home", "Industries", "Guides & Advice", "Get a quote", "About GreenSprout", "Meet our founder", "Company profile (PDF)", "Investors", "Contact"] },
 ];

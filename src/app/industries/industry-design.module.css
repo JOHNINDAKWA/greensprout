@@ -95,3 +95,5 @@
 [data-industry="agriculture-conservation"] .contextPhoto{grid-column:span 2;aspect-ratio:1.9}
 [data-industry="agriculture-conservation"] .contextDetail{grid-column:span 2;aspect-ratio:3}
 @media(max-width:800px){[data-industry="infrastructure"] .contextGallery,[data-industry="agriculture-conservation"] .contextGallery{order:0;min-height:240px}[data-industry="public-sector"] .featureGrid>div:last-child{padding:25px}[data-industry="public-sector"] .contextPhoto{min-height:230px}}
+/* These headers sit on a dark green band, not the white page surface. */
+.bandHeader h2,.bandHeader p,.outcomeCopy h2{color:#fff!important}

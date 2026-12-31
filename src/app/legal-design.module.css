@@ -1,0 +1,16 @@
+.page{font-family:"Montserrat GreenSprout",Montserrat,Arial,sans-serif;line-height:1.74;color:#314638}
+.shell{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+.hero{background:#eef5e8;padding:48px 0 42px;border-bottom:1px solid #d6e4d1}
+.hero h1{font-size:clamp(38px,5vw,62px);color:#006500;font-weight:750;letter-spacing:-.045em;line-height:1.12;margin:0}
+.hero p{font-size:17px;margin:13px 0;max-width:60ch}.hero span{font-size:13px;color:#48644c}
+.layout{display:grid;grid-template-columns:minmax(180px,235px) minmax(0,1fr);gap:clamp(28px,5vw,70px);padding:45px 0 68px;align-items:start}
+.layout nav{display:flex;flex-direction:column;gap:10px;padding:24px 20px;background:#f4f8f1;border-top:3px solid #006500;position:sticky;top:25px}
+.layout nav strong{font-size:16px;color:#173c28;margin-bottom:4px}
+.layout nav a{font-size:14px;color:#34553b;text-decoration:none}
+.layout nav a:hover{text-decoration:underline;color:#006500}
+.body section{scroll-margin-top:110px;margin-bottom:30px;padding-bottom:27px;border-bottom:1px solid #dce8d8}
+.body section:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.body h2{font-size:clamp(23px,2.4vw,31px);letter-spacing:-.025em;font-weight:730;color:#174629;line-height:1.25;margin:0 0 13px}
+.body p{font-size:16px;margin:0 0 12px}
+.body a{color:#006500;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+@media(max-width:800px){.shell{width:calc(100% - 36px)}.layout{grid-template-columns:1fr;gap:28px;padding:25px 0 45px}.layout nav{position:static}.hero{padding:32px 0}.body p{font-size:15px}}

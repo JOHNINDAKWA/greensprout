@@ -27,7 +27,7 @@ const specialist = [
 ];
 const investmentPlan = [
   {title:"Equipment & readiness",copy:"Work towards acquisition in early 2027, including configuration, spares, logistics and operator training.",image:photo.hydroHero},
-  {title:"Demonstrations & validation",copy:"Prepare for initial demonstrations and client sites; document performance and refine delivery.",image:photo.siteAssessment},
+  {title:"Demonstrations & validation",copy:"Prepare for initial demonstrations and client sites; document performance and refine delivery.",image:photo.agronomist},
   {title:"Market development",copy:"Follow up on 2027 enquiries and build relationships with developers, institutions and project partners.",image:photo.publicGrounds},
 ];
 export default function InvestorsPage(){

@@ -13,7 +13,7 @@ const visuals:Record<string,{title:string;hero:string;detail:string;context:stri
   "property-hospitality":{title:"Landscapes for places people use.",hero:photo.estateLawn,detail:photo.aftercareIrrigation,context:photo.landscapeEstate,outcome:photo.estateLawn,label:"Estates, hotels, schools & commercial grounds"},
   "infrastructure":{title:"Greener roads. More stable ground.",hero:photo.roadsideRevegetation,detail:photo.hydroEarthworks,context:photo.erosionMatting,outcome:photo.hydroSlope,label:"Roads, embankments & development sites"},
   "public-sector":{title:"Landscapes built for communities.",hero:photo.publicSector,detail:photo.qualityInspection,context:photo.siteAssessment,outcome:photo.publicGrounds,label:"Counties, institutions & community programmes"},
-  "agriculture-conservation":{title:"Protect the land that sustains us.",hero:photo.agricultureConservation,detail:photo.soilSample,context:photo.grassSurvey,outcome:photo.landRehabilitation,label:"Soil protection, revegetation & conservation"},
+  "agriculture-conservation":{title:"Protect the land that sustains us.",hero:photo.agricultureConservation,detail:photo.soilSample,context:photo.agronomist,outcome:photo.landRehabilitation,label:"Soil protection, revegetation & conservation"},
 };
 export function industryVisual(industry:Industry){return visuals[industry.slug];}
 

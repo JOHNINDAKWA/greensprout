@@ -1,0 +1,13 @@
+.page{font-family:"Montserrat GreenSprout",Montserrat,Arial,sans-serif;color:#304638;background:#fff;padding:34px 0 55px}
+.shell{width:min(1320px,calc(100% - 64px));margin-inline:auto;display:grid;grid-template-columns:1fr 1fr;background:#eef5e9}
+.copy{padding:clamp(25px,5vw,68px);align-self:center}
+.code{font-size:13px;color:#48694d;font-weight:700;margin:0 0 15px}
+.copy h1{font-weight:750;font-size:clamp(37px,4.7vw,62px);line-height:1.12;letter-spacing:-.04em;color:#006500;margin:0}
+.copy p:not(.code){font-size:17px;line-height:1.6;margin:17px 0 0}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:17px;margin:25px 0 0}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#006500;color:white;padding:14px 19px;font-size:14px;font-weight:750}
+.button:hover{background:#00451a}
+.link,.links a{color:#006500;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:14px 20px;margin-top:28px;border-top:1px solid #c9dcc5;padding-top:22px}
+.photo{position:relative;min-height:450px}.photo img{object-fit:cover;object-position:50% 75%}
+@media(max-width:800px){.shell{width:calc(100% - 32px);grid-template-columns:1fr}.photo{min-height:0;aspect-ratio:1.6}.page{padding:20px 0 36px}}

@@ -1,0 +1,150 @@
+.page{font-family:"Montserrat GreenSprout",Montserrat,Arial,sans-serif;color:#304638;background:#fff;font-size:16px;line-height:1.65}
+.shell{width:min(1320px,calc(100% - 64px));margin-inline:auto}
+.page :is(h1,h2,h3){font-weight:730;line-height:1.15;letter-spacing:-.035em;color:#183d24;margin:0}
+.page h1{font-size:clamp(39px,5vw,66px);color:#006500}
+.page h2{font-size:clamp(28px,3.2vw,44px);margin-bottom:18px}
+.page h3{font-size:21px}
+.page p{margin:12px 0 0}
+.section{padding-block:65px}
+.picture{position:relative;overflow:hidden;background:#e6eddf;min-height:0}
+.picture img{object-fit:cover;object-position:center}
+.intro{padding:32px 0}
+.crumb{display:block;font-size:13px;color:#45634a;font-weight:700;margin-bottom:15px}
+.crumb:hover,.link:hover{text-decoration:underline;text-underline-offset:4px}
+.intro>p{font-size:18px;max-width:55ch;margin:18px 0 0}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:24px}
+.button,.lightButton{display:inline-flex;gap:12px;align-items:center;justify-content:center;padding:14px 20px;min-height:48px;font-size:14px;line-height:1.3;font-weight:750;background:#006500;color:#fff;border-radius:2px}
+.button:hover{background:#004c28}.lightButton{background:white;color:#006500}
+.lightButton:hover{background:#e9f5dd}
+.link{display:inline-flex;gap:8px;align-items:center;color:#006500;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.landscapeHero{padding-top:13px}
+.landscapeHero .intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:10px 42px;align-items:end}
+.landscapeHero .crumb{grid-column:1/-1}
+.landscapeHero .intro h1{grid-row:2/4;max-width:16ch}
+.landscapeHero .intro p,.landscapeHero .actions{margin:0}
+.landscapePanorama{height:clamp(260px,34vw,485px)}
+.landscapePanorama img{object-position:center 75%}
+.landscapeStory,.rehabStory,.erosionDiagnostic,.benefitPanel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,82px);align-items:center}
+.landscapePair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px}
+.landscapePair .picture{height:320px}.landscapePair .picture+ .picture{transform:translateY(35px);height:270px}
+.methodBand,.uses{padding:45px 0;background:#eff6e9}
+.methodGrid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.methodGrid>a{background:white;padding-bottom:22px;overflow:hidden;border-bottom:2px solid #79a66c}
+.methodGrid>a .picture{aspect-ratio:2.1}
+.methodGrid>a :is(h3,p,span){margin-inline:22px}
+.methodGrid>a h3{margin-top:18px}
+.methodGrid>a span{display:flex;align-items:center;gap:9px;color:#006500;font-size:14px;font-weight:750;margin-top:17px}
+.methodGrid>a:hover h3{text-decoration:underline}
+.steps,.photoSteps{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.steps>li{border-top:2px solid #bad3ae;padding:19px 0}
+.photoSteps>li{min-width:0}
+.stepPhoto{aspect-ratio:1.65}
+.stepText{display:flex;gap:13px;padding-top:13px}
+.stepIndex{font-size:23px;font-weight:750;letter-spacing:-.07em;color:#006500;line-height:1.2}
+.stepText p{font-size:15px;margin-top:8px}
+.uses h2{margin-bottom:20px}.uses ul,.checks{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.uses ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 25px}.uses li,.checks li{display:flex;align-items:start;gap:10px}
+.uses li svg,.checks li svg{flex:none;color:#006500;margin-top:4px}
+.assessmentHero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(25px,5vw,65px);align-items:center;padding:40px 0 10px}
+.assessmentPortrait{min-height:480px;height:100%;max-height:590px}.assessmentPortrait img{object-position:50% 60%}
+.definition{border-top:1px solid #d5e2d0;padding-top:18px}
+.headingRow{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:20px}
+.headingRow p{max-width:47ch;margin:0 0 18px}
+.assessmentCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.assessmentCards article{border:1px solid #e0e7dd;background:#fff}.assessmentCards .picture{aspect-ratio:1.6}
+.assessmentCards article>div:last-child{padding:19px}
+.reportBand{padding:45px 0;background:#edf4e8}
+.reportBand>.shell{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,60px);align-items:center}
+.reportBand>.shell>.picture{min-height:320px}
+.reportBand .checks{background:white;padding:25px;border:1px solid #dbe6d6}
+.reportBand .link{margin-top:16px}.reportBand svg{color:#006500;margin-bottom:10px}
+.priceGrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.priceGrid article{border:1px solid #d8e6d1;padding:26px}
+.priceGrid .price{font-size:25px;font-weight:750;color:#006500;margin-top:10px}
+.priceGrid .link{margin-top:16px}
+.note{font-size:13px!important;color:#4d6151;margin-top:17px!important}
+.supportHero{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:55px 0;align-items:center}
+.supportCollage{position:relative;min-height:440px;padding:0 52px 40px 0}
+.supportCollage .picture:first-child{height:400px}
+.supportCollage .picture:last-child{position:absolute;right:0;bottom:0;width:49%;aspect-ratio:1.25;border:6px solid white}
+.supportIntro{background:#e9f3e4;padding:45px 0}
+.supportIntro>.shell{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.timeline{margin-top:32px;display:grid;padding-left:20px;border-left:2px solid #a5c59b;gap:22px}
+.timeline>div{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) minmax(0,.6fr);gap:20px;align-items:center;min-height:85px}
+.timelineMarker{margin-left:-42px;background:#006500;color:white;width:41px;height:41px;border-radius:50%;display:grid;place-items:center;font-weight:750}
+.timelinePhoto{height:125px}
+.erosionHero{position:relative;min-height:490px;display:flex;align-items:center;isolation:isolate}
+.erosionCover{position:absolute;inset:0;z-index:-2}.erosionCover img{object-position:50% 55%}
+.erosionHero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a2115ef,#0e2c1caa 57%,#0a211522);z-index:-1}
+.erosionHero .intro{padding-block:65px;max-width:620px}
+.erosionHero .intro :is(h1,p,a){color:white}.erosionHero .intro .button{background:white;color:#006500}
+.erosionDiagnostic>.picture,.rehabStory>.picture{height:385px}
+.erosionMethods{display:grid;gap:14px}
+.erosionMethods article{display:grid;grid-template-columns:minmax(0,.55fr) 1fr;align-items:center;background:white}
+.erosionMethods .picture{min-height:172px;height:100%}
+.erosionMethods article>div:last-child{padding:22px 30px}
+.rehabHero{padding-top:22px}.rehabHero .intro{max-width:780px}
+.rehabDiptych{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.rehabDiptych figure{margin:0;position:relative}.rehabDiptych .picture{height:clamp(210px,28vw,390px)}
+.rehabDiptych figcaption{position:absolute;bottom:14px;left:14px;padding:8px 12px;background:#fff;color:#21442b;font-size:14px;font-weight:700}
+.recoveryBand{background:#073d23;color:white;padding:50px 0}
+.recoveryBand h2,.recoveryBand h3{color:white!important}
+.recoverySteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.recoverySteps article{padding:22px;border:1px solid #81a88d66}
+.recoverySteps span{display:block;color:#b8e3a8;font-size:22px;font-weight:750;margin-bottom:12px}
+.recoverySteps p{color:#f0f9ef;font-size:15px}
+.close{background:linear-gradient(110deg,#006500,#00451a);color:white;padding:44px 0}
+.close>.shell{display:flex;justify-content:space-between;gap:35px;align-items:center}
+.close h2{color:white!important;margin-bottom:8px}.close p{margin:0;color:white}
+.related{display:flex;align-items:center;gap:18px;padding:30px 0}.related>svg{color:#006500;flex:none}.related h2{font-size:22px;margin:0}.related p{margin:6px 0 0;font-size:15px}.related .link{margin-left:auto;white-space:nowrap}
+@media(max-width:900px){.shell{width:calc(100% - 40px)}.section{padding-block:45px}.landscapeHero .intro{display:block}.landscapeHero .intro p{margin-top:15px}.landscapeHero .actions{margin-top:20px}.landscapeStory,.rehabStory,.erosionDiagnostic,.benefitPanel,.assessmentHero,.supportHero,.supportIntro>.shell,.reportBand>.shell{grid-template-columns:1fr;gap:25px}.assessmentHero .intro{padding:0}.assessmentPortrait{height:390px;max-height:390px;min-height:0;grid-row:2}.supportHero{padding:28px 0}.supportCollage{min-height:340px}.supportCollage .picture:first-child{height:300px}.headingRow{display:block}.landscapePair .picture{height:245px}.landscapePair .picture+.picture{height:205px;transform:none}.steps,.photoSteps,.recoverySteps,.uses ul{grid-template-columns:repeat(2,minmax(0,1fr))}.assessmentCards{gap:12px}.assessmentCards article>div:last-child{padding:14px}.erosionHero{min-height:440px}.erosionHero::before{background:#092f1dba}.close>.shell{align-items:start;flex-direction:column;gap:20px}}
+@media(max-width:600px){.shell{width:calc(100% - 32px)}.page h1{font-size:37px}.page{font-size:15px}.section{padding-block:35px}.steps,.photoSteps,.recoverySteps,.uses ul,.assessmentCards,.priceGrid,.methodGrid{grid-template-columns:1fr}.intro{padding:18px 0 25px}.intro>p{font-size:16px}.assessmentPortrait{height:330px}.supportCollage{min-height:270px;padding-right:35px;padding-bottom:30px}.supportCollage .picture:first-child{height:250px}.erosionDiagnostic>.picture,.rehabStory>.picture{height:245px}.erosionMethods article{grid-template-columns:1fr}.erosionMethods .picture{min-height:0;aspect-ratio:1.8}.erosionMethods article>div:last-child{padding:19px}.timeline>div{grid-template-columns:20px 1fr;gap:12px;min-height:0}.timelinePhoto{grid-column:2;aspect-ratio:1.7;height:auto}.timelineMarker{margin-left:-38px;width:34px;height:34px;font-size:13px}.rehabDiptych{grid-template-columns:1fr;gap:10px}.rehabDiptych .picture{height:215px}.reportBand>.shell>.picture{min-height:230px}.related{flex-wrap:wrap;gap:10px}.related .link{margin-left:0;width:100%}.close{padding:32px 0}}
+
+/* Project support: three editorial phases, no duplicate or truncated strips. */
+.lifecycleGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.lifecycleCard{border:1px solid #dce7d8;background:#fbfdf9;min-width:0}
+.lifecyclePhoto{aspect-ratio:1.6}
+.lifecycleBody{padding:25px}
+.lifecycleBody>h3{font-size:25px;margin:0 0 17px}
+.lifecycleBody ol{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.lifecycleBody li{display:grid;grid-template-columns:35px 1fr;gap:12px;align-items:start}
+.lifecycleBody li>span{color:#006500;font-size:14px;font-weight:800;border:1px solid #b6cfac;border-radius:50%;height:35px;display:grid;place-items:center}
+.lifecycleBody h4{color:#183d24;font-size:16px;font-weight:750;margin:0;line-height:1.4}
+.lifecycleBody p{font-size:14px;margin:5px 0 0}
+@media(max-width:900px){.lifecycleGrid{grid-template-columns:1fr;gap:18px}.lifecycleCard{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}.lifecyclePhoto{aspect-ratio:auto;min-height:240px}}
+@media(max-width:600px){.lifecycleCard{display:block}.lifecyclePhoto{aspect-ratio:1.65;min-height:0}.lifecycleBody{padding:21px}}
+
+/* Erosion: a premium, practical service guide instead of a generic service list. */
+.erosionNewHero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);margin-top:30px;min-height:500px;background:#eaf3e3}
+.erosionHeroCopy{align-self:center;padding:36px clamp(24px,4vw,62px)}
+.erosionHeroCopy .intro{padding:0}
+.erosionHeroCopy h1{font-size:clamp(36px,4.1vw,58px);max-width:19ch}
+.erosionHeroPhoto{min-height:500px}
+.erosionHeroPhoto img{object-position:62% 67%}
+.erosionCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.erosionCards article{display:flex;flex-direction:column;background:white;border:1px solid #d7e4d2;min-width:0}
+.erosionCardPhoto{aspect-ratio:1.62}
+.erosionCardCopy{display:flex;flex-direction:column;padding:23px;flex:1}
+.erosionCardCopy h3{font-size:21px}
+.erosionCardCopy p{font-size:15px;line-height:1.65;margin:12px 0 18px}
+.erosionCardCopy dl{margin:auto 0 0;padding-top:16px;border-top:1px solid #dce7d8;display:grid;gap:5px}
+.erosionCardCopy dt{font-size:12px;color:#006500;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.erosionCardCopy dd{font-size:14px;line-height:1.45;margin:0 0 8px}
+.erosionDecision{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:start}
+.erosionDecision .button{margin-top:22px}
+.decisionList{display:grid;gap:12px}
+.decisionList article{padding:20px 24px;background:#f0f6eb;border-left:4px solid #5b9250}
+.decisionList article:last-child{border-left-color:#9b642f;background:#fff7ed}
+.decisionList p{margin-top:7px;font-size:15px}
+.erosionFaq{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:45px}
+.erosionFaq .link{display:flex;margin-top:15px;width:fit-content}
+.erosionFaq details{border:1px solid #dce7d8;margin-bottom:10px;padding:16px 19px}
+.erosionFaq summary{font-weight:750;color:#183d24;cursor:pointer}
+.erosionFaq details p{font-size:15px}
+@media(max-width:1000px){.erosionCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.erosionNewHero,.erosionDecision,.erosionFaq{grid-template-columns:1fr;gap:25px}.erosionNewHero{gap:0;min-height:0}.erosionHeroPhoto{min-height:0;aspect-ratio:1.6;grid-row:1}.erosionHeroCopy{padding:30px 25px}.erosionHeroCopy h1{font-size:clamp(35px,6vw,48px)}}
+@media(max-width:600px){.erosionCards{grid-template-columns:1fr;gap:16px}.erosionHeroCopy{padding:26px 19px}.erosionNewHero{margin-top:20px}.erosionCardCopy{padding:20px}.decisionList article{padding:17px}.erosionHeroCopy h1{font-size:34px}}
+
+/* Keep the retaining structure, not just the skyline, visible in wide cards. */
+.erosionCardPhoto img[src*="gabion-protection"]{object-position:62% 74%}
+.erosionCardPhoto img[src*="erosion-control-matting"]{object-position:50% 67%}

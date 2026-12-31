@@ -1226,3 +1226,14 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
   }
 }
 /* END GREENSPROUT MOBILE HERO LAYOUT */
+
+/* Final QA: readable form and article controls, including narrow touch screens. */
+.service-select__placeholder,.quote-select__placeholder{color:#526357!important}
+input::placeholder,textarea::placeholder{color:#526357;opacity:1}
+main .share-actions-label{color:#175329}
+.gs-enquiry-result{display:grid;gap:10px;padding:14px;border:1px solid #a9c5a6;background:#f0f7ec;color:#153e25;border-radius:6px;font-size:14px;overflow-wrap:anywhere}
+.gs-enquiry-result p{margin:0;color:#153e25!important}
+.gs-enquiry-result button,.gs-enquiry-result a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;border:1px solid #17642e;border-radius:4px;background:white;color:#175329!important;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.gs-enquiry-result textarea{min-height:100px!important;font-size:16px!important}
+.gs-enquiry-result-actions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:800px){.contact-form input,.contact-form textarea,.p5-quote-form input,.p5-quote-form textarea,.investor-form input,.investor-form textarea{font-size:16px!important}.quote-select__control,.service-select__control{font-size:16px!important}}
