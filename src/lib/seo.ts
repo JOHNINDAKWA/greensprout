@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 export const SITE_NAME = "GreenSprout Hydroseeding";
 export const BUSINESS_NAME = "GreenSprout Hydroseeding Ltd";
-export const HOME_TITLE = "Hydroseeding & Erosion Control Kenya | GreenSprout";
-export const SITE_DESCRIPTION = "Hydroseeding, erosion control, lawn installation and land rehabilitation in Kenya. Request a GreenSprout site assessment or tailored project quotation.";
+export const HOME_TITLE = "Hydroseeding & Landscaping in Kenya | GreenSprout";
+export const SITE_DESCRIPTION = "Hydroseeding, landscaping, lawn care, erosion control and land rehabilitation in Kenya. Request a site assessment or tailored project quotation.";
 const productionDomain = "https://www.greensprouthydroseeding.org";
 
 // Keep preview and development builds out of search; production has a safe public-domain fallback.
